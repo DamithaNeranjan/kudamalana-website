@@ -4,6 +4,22 @@ A local React website for Kudamalana Tea Estate in Thalgaswala, Galle. The
 site presents the estate story, factory, tea collection, sustainability and
 quality information, trade enquiries, visit information, and contact details.
 
+## Project instructions for future changes
+
+- [AGENTS.md](AGENTS.md) contains persistent repository instructions for coding
+  agents: reuse the existing design, preserve unrelated behavior, and perform
+  appropriate verification before handoff.
+- [CONTRIBUTING.md](CONTRIBUTING.md) provides the workflow, feature acceptance
+  checklist, and change-based testing matrix for both people and agents.
+- [Product-image checklist](scripts/README.md#product-image-update-checklist)
+  covers asset replacement, consistent scale, card widths, and responsive fits.
+
+Codex discovers `AGENTS.md` when starting work in the repository; other tools
+may need to be pointed to it explicitly. See the
+[official instruction-file guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+for discovery details. Keep new lessons in the relevant guide so future changes
+benefit from them without relying on this chat's history.
+
 ## Technology
 
 - React 19 and Vite
