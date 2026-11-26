@@ -580,3 +580,43 @@ WebKit, and distinguishes local build readiness from the live deployment.
   removals still need an authorized deployment before changing the live site;
   previously cached browser/CDN copies require refresh. No commit, push, or
   deployment was performed.
+
+## Quieter desktop navigation indicator — 26 November 2026
+
+- Replaced the full-width copper underline on desktop links with a small 3px
+  brass dot beside the current page. Hover retains cream text feedback without
+  an underline or an additional current-page marker. Reused the existing gold
+  token, link spacing, and 180ms timing; the reduced-motion override still
+  applies. Keyboard focus outlines, `aria-current`, navigation paths, and the
+  mobile menu's active treatment are unchanged.
+- Captured 34 baseline and 126 final screenshots, covering 32 baseline and 117
+  final navigation states. Desktop checks include 1101, 1280, 1400, 1401, 1440,
+  1920, and 2560px; mobile checks include 320×568, 375×667, 516×900, 768×1024,
+  820×1180, 1024×768, 1100×900, 568×320, and 844×390. Reviewed idle, hover,
+  keyboard focus, normal/reduced motion, product-page Teas highlighting, missing
+  pages without a current marker, and open/scrolled mobile menus with Escape.
+- `node qa-artifacts/compare-nav-marker.mjs` confirmed identical labels, link
+  destinations, current-page semantics, focus states, and link geometry in all
+  30 matching desktop cases. The four matching mobile screenshots are identical
+  byte-for-byte. No horizontal overflow, clipped text, or broken-image findings
+  were recorded by the capture audit. Evidence: `qa-artifacts/nav-marker-before/`,
+  `qa-artifacts/nav-marker-after/`, and its `comparison.json`. Capture commands:
+  `node qa-artifacts/capture-nav-marker.mjs before` and
+  `node qa-artifacts/capture-nav-marker.mjs after`.
+- Updated README's navigation treatment description. CONTRIBUTING and AGENTS
+  already cover shared-navigation styling, accessibility, and responsive QA;
+  no new workflow instructions were needed. Existing navigation/history,
+  current-link, mobile-menu, keyboard, and motion regressions cover the retained
+  behavior; no permanent test was added for cosmetic pixel values.
+- Final `npm run check` passed cleanly: documentation checks, the 14-page
+  production build, all 26 source/101 optimized-asset checks, and **192 browser
+  tests** (64 each in Chromium, Firefox, and WebKit; 10.1 minutes). This includes
+  active navigation/history, direct routes, every public page's responsive
+  checks, keyboard/touch controls, gallery, forms with intercepted handoffs,
+  metadata/canonicals, normal/reduced motion, and 200% zoom-equivalent reflow.
+  Repeated `npm run docs:check` and `git diff --check` after the final report edit;
+  both passed.
+- Verification used local Windows browser emulation. Physical devices, remote
+  CI, live deployment responses, actual mail delivery, and Search Console state
+  were not checked for this CSS-only change. No commit, push, or deployment was
+  performed.

@@ -171,6 +171,11 @@ are in the final motion section of `src/styles.css`.
 
 ## Page treatments
 
+Desktop navigation marks the current page with a small brass dot beside its
+cream label. Hover brightens the text without adding an underline or a second
+current-page marker. Preserve link spacing, `aria-current`, visible keyboard
+focus, and the mobile menu's existing active treatment when updating navigation.
+
 Plain light sections inherit a very faint geometric paper-weave texture from
 the shared `body` background in `src/styles.css`. Keep it static and low contrast;
 cards, form controls, photographs, dark sections, and the existing muted sections
