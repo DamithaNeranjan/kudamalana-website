@@ -7,6 +7,9 @@ import { products } from "../src/data/siteData.js";
 const manifest = JSON.parse(await readFile("src/data/imageManifest.json", "utf8"));
 const report = [];
 for (const product of products) {
+  const packs = product.images.filter((image) => image.packSize);
+  assert.equal(new Set(packs.map((image) => image.packSize)).size, packs.length, `${product.slug}: duplicate pack-size labels`);
+  if (packs.length) assert.ok(product.images[0].packSize, `${product.slug}: the default image must identify its pack size`);
   for (const image of product.images) {
     assert.ok(image.alt?.trim(), `${product.slug}: missing alt text`);
     assert.ok(manifest[image.src], `${product.slug}: source is absent from the image manifest`);

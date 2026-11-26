@@ -95,6 +95,12 @@ serve them internally at their existing clean URLs without creating new public
 links or changing page content. Error URLs are not redirected to the home page
 or catalogue, and no canonical is assigned to an error page.
 
+Pack selections such as `/teas/kudamalana-kahata?pack=500g` use the same generated
+product HTML and canonical `/teas/kudamalana-kahata`; enquiry context similarly
+keeps `/contact` as its canonical. Do not add pack query strings to the sitemap
+or configure them as separate product pages. Upload the current HTML and all
+new optimized pack images together, preserving query strings in redirects.
+
 ## Search Console follow-up
 
 1. Use a verified Domain property covering these hostnames, or the URL-prefix

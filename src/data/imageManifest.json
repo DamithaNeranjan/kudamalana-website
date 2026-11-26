@@ -139,6 +139,20 @@
     "src": "/optimized/eddys-taste-pouch-200g-640-3118dfd248.webp",
     "srcSet": "/optimized/eddys-taste-pouch-200g-320-e554066ef3.webp 320w, /optimized/eddys-taste-pouch-200g-640-3118dfd248.webp 640w, /optimized/eddys-taste-pouch-200g-960-c5adfb2810.webp 960w, /optimized/eddys-taste-pouch-200g-1122-032e041c37.webp 1122w"
   },
+  "/product-photos/kudamalana-kahata-1kg.png": {
+    "sourceHash": "9900d62b6e25d816d3f0d4f1fc5ea3d54b702e4a624962ee522286b71092e113",
+    "width": 1086,
+    "height": 1448,
+    "src": "/optimized/kudamalana-kahata-1kg-640-0a03394d16.webp",
+    "srcSet": "/optimized/kudamalana-kahata-1kg-320-567fcde1e4.webp 320w, /optimized/kudamalana-kahata-1kg-640-0a03394d16.webp 640w, /optimized/kudamalana-kahata-1kg-960-0d53093bf3.webp 960w, /optimized/kudamalana-kahata-1kg-1086-e0a6947f0c.webp 1086w"
+  },
+  "/product-photos/kudamalana-kahata-500g.png": {
+    "sourceHash": "93c7234dd01259624b8879683b1c02286575dcff6a71f9b2bf23c32b2abe0a30",
+    "width": 1086,
+    "height": 1448,
+    "src": "/optimized/kudamalana-kahata-500g-640-81b5c731d1.webp",
+    "srcSet": "/optimized/kudamalana-kahata-500g-320-2466905f60.webp 320w, /optimized/kudamalana-kahata-500g-640-81b5c731d1.webp 640w, /optimized/kudamalana-kahata-500g-960-4c0c73c592.webp 960w, /optimized/kudamalana-kahata-500g-1086-fc83a0317b.webp 1086w"
+  },
   "/product-photos/kudamalana-kahata-50g.png": {
     "sourceHash": "049f78d6990bdf068c721f5a2b68d5959f0138a681c1fd0be56ab5a34e08339f",
     "width": 1086,

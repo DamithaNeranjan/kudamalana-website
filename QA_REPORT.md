@@ -331,3 +331,66 @@ WebKit, and distinguishes local build readiness from the live deployment.
   the local/CI gate. No live audit or Search Console inspection was repeated
   for this infrastructure change; the earlier deployment findings remain a
   separate follow-up. Tests intercept email handoffs and never send enquiries.
+
+## Kudamalana Kahata packaging sizes — 26 November 2026
+
+- Organized 50g, 500g, and 1kg as packaging options within the existing Kahata
+  product/card/URL. The catalogue remains five teas and the build remains 14
+  public pages. The 50g listing photograph stays primary; Home/Teas now list
+  all available sizes, and the detail page shows labelled thumbnail radios
+  that switch the full photograph. Grade, flavour description, tags, and the
+  other four product records are unchanged.
+- Copied both supplied 1086×1448 PNGs exactly, confirmed by SHA-256 comparison,
+  and generated eight WebP variants plus manifest entries. All 24 sources and
+  93 optimized variants pass source/hash, dimensions, aspect-ratio, and built
+  copy checks. Package artwork is unchanged; no prices, dates, or batch codes
+  were transcribed into site text. New visible copy is limited to sizes and
+  enquiry context.
+- Size selections use a replace-history `pack` query parameter so they can be
+  shared/reloaded and restored when returning from Contact, without adding
+  extra Back stops. Invalid size values fall back to the existing 50g default.
+  All three photographs/size labels appear in pre-rendered HTML; canonical and
+  sitemap entries retain the clean existing product URL.
+- The enquiry CTA carries known product/pack values. Contact validates them
+  against catalogue data and applies an editable retail-purchase message after
+  hydration, without overwriting a message draft. Unknown contexts keep the
+  ordinary general form. Prepared emails retain the correct mailbox, encoding,
+  and current frontend-only behavior; automated handoffs are intercepted.
+- Added native radio grouping, controlled-image associations, visible keyboard
+  focus, and touch targets above 44px. Testing exposed thumbnail pointer
+  interception, desktop portrait-photo boxes exceeding their square frame,
+  and neighboring card copy shifting when the size line increased row height.
+  Corrected the input stacking, scoped all-width image containment to pack
+  groups, and made card image/copy rows `auto 1fr`. Existing palette, typography,
+  image filters/framing, and animation timing are retained.
+- Added eight acceptance scenarios in `tests/pack-sizes.spec.js`: catalogue
+  discovery/alignment, keyboard/wrapping/history, all three photos across 19
+  viewport/orientation/zoom-equivalent layouts, direct URL hydration/canonicals,
+  raw HTML/sitemap, prepared enquiries for every size, invalid context, and
+  320px touch interaction. Generic product checks now identify the main-stage
+  image separately from thumbnails and include default pack context.
+- The initial full run passed 145/150 cases. Three failures were the old link
+  audit treating a valid query string as a different route; it now strictly
+  validates resolved origin/path, with query behavior tested separately. WebKit
+  did not wrap at the last radio; a boundary-only handler now wraps/focuses
+  consistently while preserving native behavior and browser shortcuts. Firefox
+  completed a page change after the new test's 10-second action limit; that
+  limit is now 30 seconds. Failure evidence is preserved in
+  `qa-artifacts/kahata-packs-initial-report/`.
+- The corrected keyboard/history and navigation scenarios passed in all three
+  engines (six targeted tests). Final `npm run check` passes cleanly: documentation
+  checks, the 14-page production build, all 24 source/93 optimized-asset checks,
+  and **150 browser tests** (50 Chromium, 50 Firefox, 50 WebKit; 7.8 minutes).
+- Captured six baseline views at 375/1440px and 80 final Home/Teas/detail views
+  across 16 widths, including all three selected photos. No overflow, clipped
+  text, or broken images was found. Reviewed pack scale, complete seals/bases,
+  thumbnail selection, aligned card copy, and main/detail layout. Six additional
+  normal-motion views at 375×667, 568×320, and 1440×900 passed stable selection
+  scrolling, visible focus, full-page wrapping, and prefilled-contact checks.
+  Evidence: `qa-artifacts/kahata-packs-before/`, `qa-artifacts/kahata-packs-after/`,
+  and its `normal-motion/` report/screenshots.
+- Updated README, CONTRIBUTING, the image checklist, and cPanel instructions
+  with the pack-family data model, maintenance lessons, and canonical/query
+  behavior. Verification is local Windows browser emulation; physical devices,
+  actual mail delivery, remote CI, production upload, and Google indexing were
+  not verified for this addition. No commit, push, or deployment was performed.

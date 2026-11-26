@@ -23,7 +23,9 @@ The active product-image mapping is:
 - `brew-by-charles-fbopf-ex-sp.png` - Brew by Charles FBOPF EX SP
 - `charles-brew-pouch.png` - Charles Brew
 - `eddys-taste-pouch-200g.png` - Eddy's Taste
-- `kudamalana-kahata-50g.png` - Kudamalana Kahata
+- `kudamalana-kahata-50g.png` - Kudamalana Kahata 50g (default)
+- `kudamalana-kahata-500g.png` - Kudamalana Kahata 500g
+- `kudamalana-kahata-1kg.png` - Kudamalana Kahata 1kg
 
 The former Eddy's Taste kraft-pouch image is not displayed. Update
 `src/data/siteData.js` when adding, removing, or reassigning a product image;
@@ -34,6 +36,38 @@ display size and pixel density. Images default to native lazy loading and async
 decoding; the homepage hero and main product image load eagerly. Factory gallery
 enlargements use responsive versions requested when their lightbox opens. Normal browser caching
 applies; production cache headers remain the hosting server's responsibility.
+
+### Packaging variants
+
+Keep packaging sizes of the same tea/grade under one product record and URL.
+Add each supplied photograph to that product's `images` array with accurate
+`alt` and a unique `packSize` label (Kahata: `50g`, `500g`, `1kg`). Keep the first
+image as the default catalogue/detail view. Different grades still need their
+own product records; do not duplicate catalogue cards just for pack weights.
+
+The detail chooser uses native radios/thumbnails and the shared large-image
+frame; the catalogue lists the available sizes without nested interactive
+controls inside its card link. Verify every pack's scale, complete seal/base,
+keyboard selection/focus, touch targets, URL reload/back behavior, and selected
+pack in the editable prepared enquiry. Selection query strings canonicalize to
+the existing product/contact routes and must not become extra sitemap entries.
+Initialize URL-dependent state after hydration to match the pre-rendered default
+and validate context against catalogue records before prefilling the form.
+Do not overwrite a message draft or copy printed prices, dates, or batch codes
+into site content. Extend `tests/pack-sizes.spec.js` for changed pack behavior.
+For pack-size groups, retain the all-width large-image containment rule
+(`height: 100%; min-height: 0; max-height: 100%`). Portrait image boxes can exceed
+a square frame at desktop widths too, even when mobile containment already
+works. Keep the transparent radio input above its thumbnail face so pointer and
+touch input reaches the native control, while its visible sibling shows focus.
+Keep the card's image row automatic and its copy row flexible (`auto 1fr`): an
+extra pack-size line must not stretch neighboring image rows and shift their
+copy downward. Compare copy alignment per grid row when metadata changes.
+Retain native radio behavior and explicitly wrap boundary arrow keys: WebKit
+did not cycle from the final pack to the first in verification. Preserve focus
+without scrolling and leave modified browser shortcuts untouched. Validate
+internal links by resolved origin/path and check their query context separately;
+valid pack/enquiry parameters are not additional public routes.
 
 ## Product-image update checklist
 

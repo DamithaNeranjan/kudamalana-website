@@ -102,9 +102,10 @@ test("every catalogue product retains its own grade, image and enquiry flow", as
       await expect(page).toHaveURL(`/teas/${product.slug}`);
       await expect(page.locator("h1")).toHaveText(product.name);
       await expect(page.locator(".product-grade strong")).toContainText(product.grade);
-      await expect(page.locator(".product-photo.large img")).toHaveAttribute("alt", product.images[0].alt);
+      await expect(page.locator(".product-photo.large .product-photo-stage img")).toHaveAttribute("alt", product.images[0].alt);
       await page.getByRole("link", { name: "Enquire About This Tea" }).click();
-      await expect(page).toHaveURL("/contact");
+      const defaultPack = product.images[0].packSize;
+      await expect(page).toHaveURL(defaultPack ? `/contact?${new URLSearchParams({ product: product.slug, pack: defaultPack })}` : "/contact");
       await expect(page.getByRole("button", { name: "Prepare Email" })).toBeVisible();
       await page.goBack({ waitUntil: "networkidle" });
       await expect(page).toHaveURL(`/teas/${product.slug}`);
@@ -190,7 +191,9 @@ test("desktop navigation, history, and all internal links", async ({ page }) => 
     await expect(page.locator("h1")).toBeVisible();
   }
   for (const target of targets) {
-    expect(routes, `Unrecognized internal link: ${target}`).toContain(target);
+    const resolved = new URL(target, page.url());
+    expect(resolved.origin, `External origin in internal link: ${target}`).toBe(new URL(page.url()).origin);
+    expect(routes, `Unrecognized internal link: ${target}`).toContain(resolved.pathname);
   }
   await page.locator(".desktop-nav").getByRole("link", { name: "Teas", exact: true }).click();
   await expect(page).toHaveURL(/\/teas$/);

@@ -275,7 +275,7 @@ export const products = [
     tagline: "Strong Tea. Real Taste. Every Day.",
     alternativeTagline: "The Strength of a Perfect Cup.",
     summary:
-      "An everyday Ceylon black tea with a quick-brewing BOPF grade and a brisk, robust character.",
+      "An everyday Ceylon black tea with a quick-brewing BOPF grade and a brisk, robust character. Available in 50g, 500g and 1kg packs.",
     details:
       "Experience the authentic strength of Ceylon tea with Kudamalana Kahata BOPF, a black tea crafted for everyday enjoyment. Its finely graded tea particles brew quickly to produce a rich, deep-coloured infusion with a brisk, robust flavour. Perfect for traditional Sri Lankan tea lovers who enjoy a strong cup, whether served plain or with milk and sugar.",
     facts: ["BOPF", "Everyday Ceylon tea", "Quick-brewing", "Brisk and robust"],
@@ -283,7 +283,18 @@ export const products = [
     images: [
       {
         src: "/product-photos/kudamalana-kahata-50g.png",
-        alt: "Kudamalana Kahata BOPF tea packet"
+        alt: "Kudamalana Kahata BOPF tea 50g pack",
+        packSize: "50g"
+      },
+      {
+        src: "/product-photos/kudamalana-kahata-500g.png",
+        alt: "Kudamalana Kahata BOPF tea 500g pack",
+        packSize: "500g"
+      },
+      {
+        src: "/product-photos/kudamalana-kahata-1kg.png",
+        alt: "Kudamalana Kahata BOPF tea 1kg pack",
+        packSize: "1kg"
       }
     ]
   }

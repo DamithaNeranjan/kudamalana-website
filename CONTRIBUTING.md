@@ -89,6 +89,7 @@ do not establish correct visible scale or prevent cropping inside a frame.
 | New feature with behavior or external data | Build; acceptance scenarios, meaningful new regression coverage, relevant existing tests, and appropriate failure/empty/loading states |
 | New/changed public route or SEO/build pipeline | Build; SEO suite; direct response and no-JavaScript content, metadata, canonical/sitemap, missing routes, hydration, navigation, and relevant UI tests |
 | New product or separate grade | Complete Home → Teas → detail → enquiry flow; retain existing products; image checks; full browser suite; new route in test coverage and generated SEO output |
+| New pack size within an existing tea/grade | One product/card/canonical; image and size-label mapping; keyboard/touch chooser; every photo contained at responsive sizes; selection reload/back; validated enquiry context; raw HTML and no duplicate sitemap entries |
 
 The standard complete browser run is:
 
@@ -178,6 +179,8 @@ preserve and the failure it prevents, rather than restating an entire checklist.
    receive catalogue/detail/enquiry and image checks. Do not maintain a second
    route/count list in generic tests. Add targeted tests for a new interaction,
    integration, edge case, or failure that existing checks do not exercise.
+   Packaging sizes are image options within an existing product, not extra
+   generic product routes; also exercise the pack-specific acceptance tests.
 4. For product/public-route/shared changes run `npm run check`: documentation
    links/commands → production build → source-hash/optimized-asset checks →
    Chromium/Firefox/WebKit regressions. Use the matrix's narrower checks for an

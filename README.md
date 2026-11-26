@@ -86,12 +86,32 @@ The public catalogue contains these products:
 2. Brew by Charles - FBOPF EX SP, premium Extra Special tin
 3. Charles Brew - FBOPF, red pouch
 4. Eddy's Taste - FBOPF, brown pouch
-5. Kudamalana Kahata - BOPF, silver packet
+5. Kudamalana Kahata - BOPF, silver packs in 50g, 500g, and 1kg sizes
 
 Product content is centralized in `src/data/siteData.js`. Product card and
 detail imagery shares the same warm, blended presentation treatment. Source
 photographs remain in `public/product-photos`; responsive variants are selected
 through `src/ResponsiveImage.jsx` and `src/data/imageManifest.json`.
+
+### Pack sizes within one product
+
+Kahata's three packaging sizes share one catalogue card and the existing
+`/teas/kudamalana-kahata` detail page. Its 50g pack remains the default listing
+image. Each image record has a `packSize` label; the detail page uses native
+radio controls with thumbnails to display the selected pack at full size.
+The query string `?pack=500g` or `?pack=1kg` can retain/share a selection, while
+the canonical URL and sitemap keep the single clean product URL. Choosing sizes
+replaces the current history entry, so Back returns to the catalogue rather
+than stepping through each size choice.
+
+The enquiry CTA carries a validated product/pack context to Contact and prefills
+an editable retail-purchase message after hydration. Existing drafts are not
+overwritten, invalid contexts are ignored, and ordinary contact links keep the
+general form. Prepare Email still opens a prepared message without sending it.
+Different tea grades remain separate products; different packaging sizes of
+the same tea belong together. No prices or batch/date details are inferred from
+package artwork. See the image checklist and `tests/pack-sizes.spec.js` when
+adding another pack size.
 
 ## Content rules
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import ResponsiveImage from "./ResponsiveImage";
-import { Link, NavLink, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Award,
@@ -474,6 +474,32 @@ function ProductDetail() {
   const product = products.find((item) => item.slug === slug);
   if (!product) return <NotFound />;
 
+  return <ProductDetailContent key={product.id} product={product} />;
+}
+
+function ProductDetailContent({ product }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Match the pre-rendered default before applying a shared pack-size URL.
+  const [selectedImage, setSelectedImage] = useState(product.images?.[0]);
+  useEffect(() => {
+    const pack = product.images?.find((image) => image.packSize === searchParams.get("pack"));
+    setSelectedImage(pack || product.images?.[0]);
+  }, [product, searchParams]);
+
+  function selectPack(image) {
+    setSelectedImage(image);
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (image === product.images[0]) next.delete("pack");
+      else next.set("pack", image.packSize);
+      return next;
+    }, { replace: true });
+  }
+
+  const enquiryTo = selectedImage?.packSize
+    ? `/contact?${new URLSearchParams({ product: product.slug, pack: selectedImage.packSize })}`
+    : "/contact";
+
   return (
     <StandardPage
       eyebrow={product.eyebrow}
@@ -482,7 +508,7 @@ function ProductDetail() {
       artwork={{ variant: "product", image: headerArt.teas, icon: <Leaf /> }}
     >
       <section className="page-section product-detail">
-        <ProductVisual product={product} large />
+        <ProductVisual product={product} selectedImage={selectedImage} onPackChange={selectPack} large />
         <div className="product-copy">
           <p className="product-tagline">{product.tagline}</p>
           <div className="product-grade">
@@ -498,7 +524,7 @@ function ProductDetail() {
               <span key={fact}>{fact}</span>
             ))}
           </div>
-          <CTA to="/contact">Enquire About This Tea</CTA>
+          <CTA to={enquiryTo}>Enquire About This Tea</CTA>
         </div>
       </section>
     </StandardPage>
@@ -735,6 +761,11 @@ function ProductGrid() {
             <p>{product.eyebrow}</p>
             <h3>{product.name}</h3>
             <small className="product-card-grade">Grade {product.grade}</small>
+            {product.images.some((image) => image.packSize) && (
+              <small className="product-card-sizes">
+                Packs: {product.images.filter((image) => image.packSize).map((image) => image.packSize).join(" · ")}
+              </small>
+            )}
             <span>
               View tea <ChevronRight size={16} aria-hidden="true" />
             </span>
@@ -840,16 +871,53 @@ function FactoryGallery() {
   );
 }
 
-function ProductVisual({ product, large = false }) {
-  const primaryImage = product.images?.[0];
+function ProductVisual({ product, large = false, selectedImage, onPackChange }) {
+  const primaryImage = selectedImage || product.images?.[0];
+  const packOptions = product.images?.filter((image) => image.packSize) || [];
+
+  function wrapPackSelection(event, index) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const previous = ["ArrowLeft", "ArrowUp"].includes(event.key) && index === 0;
+    const next = ["ArrowRight", "ArrowDown"].includes(event.key) && index === packOptions.length - 1;
+    if (!previous && !next) return;
+    // Keep native radio behavior between choices; make boundary wrapping
+    // consistent in engines whose native keyboard cycle stops at the end.
+    event.preventDefault();
+    const target = previous ? packOptions.length - 1 : 0;
+    onPackChange(packOptions[target]);
+    event.currentTarget.closest("fieldset").querySelectorAll('input[type="radio"]')[target].focus({ preventScroll: true });
+  }
 
   if (primaryImage) {
     return (
-      <figure className={`product-photo ${product.theme} ${large ? "large" : ""}`}>
-        <div className="product-photo-stage">
+      <figure className={`product-photo ${product.theme} ${large ? "large" : ""} ${packOptions.length > 1 ? "has-pack-options" : ""}`}>
+        <div className="product-photo-stage" id={large ? `product-photo-${product.slug}` : undefined}>
           <ResponsiveImage src={primaryImage.src} alt={primaryImage.alt} sizes={large ? "(max-width: 820px) 80vw, 430px" : "(max-width: 820px) 80vw, (max-width: 1180px) 36vw, (max-width: 1400px) 26vw, 20vw"} loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : "auto"} />
         </div>
-        {large && product.images.length > 1 && (
+        {large && packOptions.length > 1 ? (
+          <fieldset className="product-pack-options">
+            <legend>Pack size</legend>
+            <div className="product-photo-strip">
+              {packOptions.map((image, index) => (
+                <label className="product-pack-option" key={image.src}>
+                  <input
+                    type="radio"
+                    name={`${product.id}-pack-size`}
+                    value={image.packSize}
+                    checked={primaryImage.src === image.src}
+                    onChange={() => onPackChange(image)}
+                    onKeyDown={(event) => wrapPackSelection(event, index)}
+                    aria-controls={`product-photo-${product.slug}`}
+                  />
+                  <span className="product-pack-choice">
+                    <ResponsiveImage src={image.src} alt="" aria-hidden="true" sizes="(max-width: 520px) 80px, 160px" />
+                    <span>{image.packSize}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ) : large && product.images.length > 1 && (
           <div className="product-photo-strip" aria-label={`${product.name} product images`}>
             {product.images.map((image) => (
               <ResponsiveImage key={image.src} src={image.src} alt={image.alt} sizes="160px" />
@@ -895,6 +963,7 @@ function FactRow({ icon, label, value }) {
 }
 
 function EnquiryForm() {
+  const { search } = useLocation();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -902,6 +971,19 @@ function EnquiryForm() {
     message: ""
   });
   const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const product = products.find((item) => item.slug === params.get("product"));
+    const pack = product?.images?.find((image) => image.packSize && image.packSize === params.get("pack"));
+    if (!pack) return;
+    // Apply only known catalogue values after hydration, preserving any draft.
+    setForm((current) => current.message ? current : {
+      ...current,
+      type: current.type === "General enquiry" ? "Retail purchase" : current.type,
+      message: `I would like to enquire about ${product.name} (${pack.packSize}).`
+    });
+  }, [search]);
 
   const mailto = useMemo(() => {
     const subject = encodeURIComponent(`Kudamalana ${form.type}`);
