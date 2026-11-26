@@ -122,6 +122,12 @@ are in the final motion section of `src/styles.css`.
 
 ## Page treatments
 
+Plain light sections inherit a very faint geometric paper-weave texture from
+the shared `body` background in `src/styles.css`. Keep it static and low contrast;
+cards, form controls, photographs, dark sections, and the existing muted sections
+retain their own surfaces. Adjust the shared canvas treatment rather than adding
+decorative overlays or changing section spacing for this effect.
+
 The Our Story chronology pairs its timeline with a CSS-built estate archive
 plate. The plate uses the verified original-factory year, location, craft and
 factory registration already held in site content; its layout and geometric

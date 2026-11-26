@@ -1312,9 +1312,13 @@ html {
 
 body {
   background-color: var(--ivory);
+  /* Quiet paper weave on the light canvas; opaque sections keep their own backgrounds. */
   background-image:
-    repeating-linear-gradient(90deg, transparent 0, transparent 79px, rgba(16, 38, 31, 0.025) 80px),
-    repeating-linear-gradient(0deg, transparent 0, transparent 79px, rgba(16, 38, 31, 0.018) 80px);
+    linear-gradient(45deg, transparent 49%, rgba(16, 38, 31, 0.03) 49.5%, rgba(16, 38, 31, 0.03) 50.5%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, rgba(195, 139, 61, 0.024) 49.5%, rgba(195, 139, 61, 0.024) 50.5%, transparent 51%),
+    linear-gradient(90deg, rgba(16, 38, 31, 0.01) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(16, 38, 31, 0.01) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 ::selection {

@@ -126,3 +126,23 @@
   `npm run seo:check-live` after upload. Search Console recrawling/indexing is
   external and has not been validated.
 - Upload and Search Console instructions: `CPANEL_DEPLOYMENT.md`.
+
+## Subtle light-background texture — 26 November 2026
+
+- Replaced the sparse body grid with a static 64px geometric paper weave in
+  the existing green/brass palette at very low opacity. The ivory canvas,
+  opaque cards/inputs, imagery, dark sections, and muted section treatments
+  retain their existing styling. No DOM, content, spacing, or motion changes.
+- Before/after comparison checked all 13 routes at 375px and 1440px: all text
+  and measured header/section/footer/heading/form-control bounds are identical,
+  with no horizontal overflow or clipped text. Screenshots and measurements
+  are in `qa-artifacts/paper-before/` and `qa-artifacts/paper-after/`.
+- Inspected the Story section on desktop and Contact on mobile to verify the
+  texture stays behind the content and does not compete with cards or artwork.
+- `npm run build` passes. Full existing suite passes: **37 tests in Edge** via
+  `npx playwright test --config qa-artifacts/kahata-image-check.config.mjs`
+  (the local override selects the installed Edge browser). Includes all route
+  responsive checks, interaction/SEO cases, product regressions, and motion.
+  Other browser engines were not run for this change.
+- Updated the README's page-treatment guidance. Verification is local; no
+  production deployment was performed.
