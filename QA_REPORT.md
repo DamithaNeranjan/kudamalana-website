@@ -620,3 +620,48 @@ WebKit, and distinguishes local build readiness from the live deployment.
   CI, live deployment responses, actual mail delivery, and Search Console state
   were not checked for this CSS-only change. No commit, push, or deployment was
   performed.
+
+## Subtle shared card surfaces — 26 November 2026
+
+- Reviewed and retained the matching uncommitted card-surface draft already in
+  the checkout. Light fact rows, information panels, product/process cards,
+  sustainability/quality/trade cards, visit/contact cards, and enquiry forms
+  use a very pale sage-to-cream wash derived from existing palette tokens.
+  The static `--card-surface` gradient retains the original background colours
+  as fallbacks. Product-photo frames keep neutral `--card-paper` backing;
+  input fields retain their ivory surface. No content, spacing, borders,
+  shadows, photographs, routing, or animation timing was changed.
+- Reviewed the existing 16 baseline and 88 final page/viewport captures for
+  Home, Estate & Factory, Teas, Sustainability, Quality, Trade, Visit, and
+  Contact. Final widths are 320, 375, 516, 520, 521, 768, 820, 821, 1440, 1920,
+  and 2560px. Capture audits found no overflow, clipped text, or broken images.
+  `node qa-artifacts/compare-card-surfaces.mjs` confirmed unchanged text,
+  geometry, padding, borders, shadows, and text colours for 68 matching cards.
+  The 20 product-photo crops retain identical dimensions/framing; decoded
+  pixels differ by at most one 8-bit channel level from compositing rounding.
+  Primary, muted, and copper metadata text contrast against the gradient
+  endpoints is at least 14.26:1, 4.79:1, and 4.60:1 respectively.
+- The draft's complete current-browser report contains **192 passing tests**
+  in Chromium, Firefox, and WebKit, with no failures, skips, or retries/flaky
+  outcomes (11.93 minutes, completed at approximately 17:31 Sri Lanka time).
+  Preserved it under `qa-artifacts/card-surfaces-after/verified-browser-report.html`.
+  Ran `npm run build` again and verified that the production CSS and JavaScript
+  filenames and SHA-256 contents exactly match the build used by that run;
+  no application/style changes followed the tested draft. This is the current
+  card treatment's report, not a reused result from the prior navigation change.
+  The verified summary/signatures are in `verified-browser-summary.json` in
+  the same directory. A second identical full browser run was unnecessary.
+- Ran `node qa-artifacts/check-card-surfaces.mjs` against the rebuilt preview:
+  all 18 fresh cross-browser surface/hover/focused-form views passed at 375px
+  and 1440px, with normal and reduced motion. All three engines rendered the
+  wash and preserved visible field focus. Local preview had stopped after
+  the earlier browser run; restarted it before these checks. Evidence is under
+  `qa-artifacts/card-surfaces-after/interaction-check/`.
+- Fresh `npm run images:check` passed all 26 sources/101 variants without image
+  regeneration. README documents the shared surface and neutral photo/field
+  treatments. CONTRIBUTING and AGENTS already cover this styling/QA workflow;
+  no new process guidance or permanent cosmetic-value tests were needed.
+  Final `npm run docs:check` and `git diff --check` passed.
+- Verification used local Windows browser emulation. Physical devices, remote
+  CI, deployed appearance, actual email delivery, and Search Console state were
+  not verified. No commit, push, or deployment was performed.

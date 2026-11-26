@@ -1300,6 +1300,10 @@ img {
   --cream: #f3ede0;
   --ivory: #faf8f2;
   --mist: #e4e5dc;
+  --card-paper: #f4f0e7;
+  --card-surface: linear-gradient(135deg,
+    color-mix(in srgb, var(--leaf) 7%, var(--ivory)),
+    color-mix(in srgb, var(--cream) 55%, var(--ivory)));
   --line: rgba(26, 33, 30, 0.17);
   --shadow: 0 18px 0 rgba(16, 38, 31, 0.05), 0 28px 60px rgba(16, 38, 31, 0.12);
   --soft-shadow: 0 12px 30px rgba(16, 38, 31, 0.1);
@@ -1696,6 +1700,7 @@ body {
   border-top: 4px solid var(--copper);
   border-radius: 2px;
   background: var(--ivory);
+  background-image: var(--card-surface);
   box-shadow: var(--shadow);
   padding: 36px;
 }
@@ -1741,7 +1746,8 @@ body {
   gap: 15px;
   border: 1px solid rgba(26, 33, 30, 0.18);
   border-radius: 2px;
-  background: #f4f0e7;
+  background: var(--card-paper);
+  background-image: var(--card-surface);
   box-shadow: 5px 5px 0 rgba(16, 38, 31, 0.08);
   padding: 10px 10px 18px;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -1786,6 +1792,7 @@ body {
 
 .product-photo:not(.large) .product-photo-stage {
   padding: 0;
+  background-color: var(--card-paper);
 }
 
 .product-visual span {
@@ -2076,7 +2083,8 @@ body {
   border: 1px solid rgba(26, 33, 30, 0.18);
   border-left: 3px solid var(--leaf);
   border-radius: 2px;
-  background: #f4f0e7;
+  background: var(--card-paper);
+  background-image: var(--card-surface);
   box-shadow: 4px 4px 0 rgba(3, 12, 10, 0.18);
 }
 
@@ -2096,6 +2104,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--ivory);
+  background-image: var(--card-surface);
   box-shadow: 4px 4px 0 rgba(16, 38, 31, 0.07);
   padding: 28px;
 }
@@ -2138,7 +2147,8 @@ body {
   border: 1px solid var(--line);
   border-top: 4px solid var(--leaf);
   border-radius: 2px;
-  background: #f4f0e7;
+  background: var(--card-paper);
+  background-image: var(--card-surface);
   box-shadow: var(--shadow);
 }
 

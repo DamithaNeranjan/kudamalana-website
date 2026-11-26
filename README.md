@@ -182,6 +182,13 @@ cards, form controls, photographs, dark sections, and the existing muted section
 retain their own surfaces. Adjust the shared canvas treatment rather than adding
 decorative overlays or changing section spacing for this effect.
 
+Light information, product, trade, visit, certification, and form cards share a
+very pale sage-to-cream wash through `--card-surface`, derived from the existing
+palette. Keep it static and low contrast, with the original card background as
+a fallback. Product-photo frames use the neutral `--card-paper` backing, and
+form fields retain their own ivory surface. Preserve borders, spacing, shadows,
+and hover/reveal behavior when updating these card backgrounds.
+
 The Our Story chronology pairs its timeline with a CSS-built estate archive
 plate. The plate uses the verified original-factory year, location, craft and
 factory registration already held in site content; its layout and geometric
