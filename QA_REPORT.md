@@ -693,3 +693,51 @@ WebKit, and distinguishes local build readiness from the live deployment.
   Final `npm run docs:check` and `git diff --check` passed. Verification is local
   browser emulation; actual delivery, physical devices, remote CI, and live
   deployment were not verified. No commit, push, or deployment was performed.
+
+## Refreshed main action buttons — 26 November 2026
+
+- Updated the shared primary, outlined, dark, and form-submit action treatments
+  with 6px corners, quieter 700-weight lettering, subtle palette-based surface
+  highlights, refined borders, and soft shadows instead of the hard offset
+  brass-button shadow. Primary brass and dark-green colours remain within the
+  existing theme. Inline text actions remain lightweight. No button wording,
+  link destinations, form behavior, content order, or image assets changed.
+- Retained existing button padding and 48px minimum main-control height. Icons
+  no longer shrink under crowded labels. Added clear pressed feedback and a
+  contrasting dark/cream focus ring. Fine-pointer hover lift and arrow movement
+  retain 180ms timing and apply only without reduced motion; touch/coarse-pointer
+  and reduced-motion buttons remain steady. No JavaScript or new assets were
+  needed for the presentation change.
+- Captured 12 baseline and 72 final page/viewport views, with 88 baseline and
+  198 final button states. Final widths: 320, 375, 520, 521, 768, 820, 821, 1100,
+  1101, 1440, 1920, and 2560px. Reviewed Home's action variants, product enquiry,
+  Trade, Visit, Contact, and missing-page recovery in idle, hover, keyboard-focus,
+  and pressed states. Capture audits found no overflow, clipped text, or broken
+  images. All 88 matching states retain their original wording, destination,
+  class/role identity, and padding. Filled button text contrast against the
+  surface endpoints is at least 5.53:1. Evidence: `qa-artifacts/action-buttons-before/`,
+  `qa-artifacts/action-buttons-after/`, and its `comparison.json`.
+- `node qa-artifacts/check-action-buttons.mjs` passed 66 additional checks in
+  Chromium, Firefox, and WebKit: normal/reduced-motion hover and arrow behavior,
+  visible keyboard focus, normal-motion Trade → Contact → prepared-email flows,
+  and 320px touch navigation/validation. Valid email handoffs were intercepted
+  and addressed to `info@kudamalana.lk`; no messages were sent. Evidence is under
+  the final capture's `interaction-check/` directory. Capture/compare commands:
+  `node qa-artifacts/capture-action-buttons.mjs before`,
+  `node qa-artifacts/capture-action-buttons.mjs after`, and
+  `node qa-artifacts/compare-action-buttons.mjs`.
+- Updated README's shared-action styling guidance, including focus, touch,
+  reduced motion, and minimum height. CONTRIBUTING and AGENTS already cover the
+  shared-component quality workflow; no new process document or permanent
+  cosmetic-value assertions were added.
+- Final `npm run check` passed cleanly: documentation validation, the 14-page
+  production build, all 26 source/101 optimized-asset checks, and **192 browser
+  tests** (64 each in Chromium, Firefox, and WebKit; 10.0 minutes). All current
+  navigation, product/enquiry, gallery, form validation, metadata/SEO, responsive,
+  keyboard/touch, motion, and 200% zoom-equivalent regressions passed. Repeated
+  `npm run docs:check` and `git diff --check` after the final report update;
+  both passed.
+- Verification used local Windows browser emulation. Physical-device behavior,
+  remote CI, actual email delivery, deployed appearance, and Search Console
+  state were not verified for this CSS-only update. No commit, push, or
+  deployment was performed.

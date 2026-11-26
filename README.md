@@ -171,6 +171,12 @@ are in the final motion section of `src/styles.css`.
 
 ## Page treatments
 
+Main action links and form-submit buttons use softly rounded corners, subtle
+brass/green surface highlights, and soft shadows. Preserve the existing palette,
+48px minimum control height, readable labels, and contrasting keyboard-focus
+rings. Hover lift and arrow motion apply only to fine pointers without reduced
+motion; touch controls stay steady. Keep text-only action links lightweight.
+
 Desktop navigation marks the current page with a small brass dot beside its
 cream label. Hover brightens the text without adding an underline or a second
 current-page marker. Preserve link spacing, `aria-current`, visible keyboard
