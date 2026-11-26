@@ -43,7 +43,7 @@ for (const folder of ["factory-ai", "header-art", "product-photos", "brand"]) {
       variants.push({ src: `/optimized/${name}`, width: targetWidth, bytes: encoded.length });
     }
     const preview = variants.find((item) => item.width >= 640) || variants.at(-1);
-    manifest[`/${folder}/${file}`] = { width, height, src: preview.src, srcSet: variants.map((item) => `${item.src} ${item.width}w`).join(", ") };
+    manifest[`/${folder}/${file}`] = { sourceHash: createHash("sha256").update(buffer).digest("hex"), width, height, src: preview.src, srcSet: variants.map((item) => `${item.src} ${item.width}w`).join(", ") };
     originalBytes += buffer.length;
     previewBytes += preview.bytes;
   }

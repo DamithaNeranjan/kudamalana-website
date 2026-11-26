@@ -68,7 +68,10 @@ change mentions only Home.
   badges. Home and Teas must show the complete catalogue; check for fixed limits
   that could silently hide another product. Review all grid rows at each size
   when the product count changes, without resizing individual cards by name.
-- [ ] Add the new detail URL to `tests/site-helpers.js` and the README route list.
+- [ ] Update the README route list. Generic browser tests discover public routes
+  from `src/data/seo.js`, including products derived from `siteData.js`; no manual
+  test-route or catalogue-count list needs updating. Add specific acceptance
+  tests for behavior the generic checks cannot cover.
   Verify its generated HTML, unique metadata/canonical, sitemap inclusion, and
   keyboard-accessible links from both catalogues. Derive claims from supplied
   product information; verify unfamiliar grade terminology before expanding it.
@@ -85,6 +88,10 @@ change mentions only Home.
   intrinsic dimensions, proportional scaling, WebP format, content hashes, and
   byte-identical production copies. For a size report, pass an output path:
   `npm run images:check -- qa-artifacts/image-audit.json` (create the folder first).
+- [ ] Retain the generated `sourceHash` in the manifest. It identifies the
+  original PNG/product master used by the optimizer. The check fails if the
+  source changed without regeneration, including replacements with identical
+  dimensions. A valid old WebP/hash alone does not prove the new photo is used.
 
 ### 3. Preserve the card style and scope any sizing correction
 
@@ -156,8 +163,8 @@ change mentions only Home.
   browser coverage and limitation; do not report unexecuted checks as passing.
 - [ ] Run `npx playwright test tests/images.spec.js` for responsive source
   selection and eager/lazy loading checks in all configured browsers. A new
-  product/shared-grid change requires the full `npm run test:e2e`, which also
-  runs the asset check. Actual Google indexing still requires live deployment
+  product/shared-grid change requires `npm run check`, which also validates
+  documentation and runs the full production/browser flow. Actual Google indexing still requires live deployment
   checks and Search Console; a local sitemap test establishes build readiness.
 - [ ] Inspect side-by-side screenshots manually. Automated geometry checks do
   not establish that the visible package looks proportionate to its neighbors.

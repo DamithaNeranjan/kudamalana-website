@@ -1,131 +1,153 @@
 {
   "/factory-ai/kudamalana-estate-panorama.webp": {
+    "sourceHash": "f2434cb290a25db472fd10e8e63c45c35f693b40420eaccd57a609f8bc390d5b",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-estate-panorama-640-278649873b.webp",
     "srcSet": "/optimized/kudamalana-estate-panorama-320-72f80d8cf3.webp 320w, /optimized/kudamalana-estate-panorama-640-278649873b.webp 640w, /optimized/kudamalana-estate-panorama-960-6cfcb49fe7.webp 960w, /optimized/kudamalana-estate-panorama-1672-49a1a4c853.webp 1672w"
   },
   "/factory-ai/kudamalana-factory-aerial-hero.webp": {
+    "sourceHash": "16a14690b1745ae55a491a199056ec30be451aeeb6b32f59186edb7f8571ce1f",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-factory-aerial-hero-640-f4d4b9fcc9.webp",
     "srcSet": "/optimized/kudamalana-factory-aerial-hero-320-5e07ef088f.webp 320w, /optimized/kudamalana-factory-aerial-hero-640-f4d4b9fcc9.webp 640w, /optimized/kudamalana-factory-aerial-hero-960-eda886ae78.webp 960w, /optimized/kudamalana-factory-aerial-hero-1672-7f25f19e44.webp 1672w"
   },
   "/factory-ai/kudamalana-factory-aerial-wide.webp": {
+    "sourceHash": "93b2ea1990bd3db4ea1819478327209f94465e8cb836b5313c7ce8088d328c62",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-factory-aerial-wide-640-499fa81393.webp",
     "srcSet": "/optimized/kudamalana-factory-aerial-wide-320-a86a301f11.webp 320w, /optimized/kudamalana-factory-aerial-wide-640-499fa81393.webp 640w, /optimized/kudamalana-factory-aerial-wide-960-1d59f4b41e.webp 960w, /optimized/kudamalana-factory-aerial-wide-1672-5c72c86045.webp 1672w"
   },
   "/factory-ai/kudamalana-factory-exterior.webp": {
+    "sourceHash": "16c0a770e395c4b76110eb7962764f4ed1c616ec24709753f72f16f8f9e29bd2",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-factory-exterior-640-101ceed698.webp",
     "srcSet": "/optimized/kudamalana-factory-exterior-320-6819dd6278.webp 320w, /optimized/kudamalana-factory-exterior-640-101ceed698.webp 640w, /optimized/kudamalana-factory-exterior-960-64ac0d551a.webp 960w, /optimized/kudamalana-factory-exterior-1672-f8fce73813.webp 1672w"
   },
   "/factory-ai/kudamalana-homepage-hero-v2.webp": {
+    "sourceHash": "8d37cc317f65da545f46e4adba9e47bcd5d059093ead44c8c76470c62f7f078e",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-homepage-hero-v2-640-82bda93020.webp",
     "srcSet": "/optimized/kudamalana-homepage-hero-v2-320-7d9561f362.webp 320w, /optimized/kudamalana-homepage-hero-v2-640-82bda93020.webp 640w, /optimized/kudamalana-homepage-hero-v2-960-bcf2f24ce4.webp 960w, /optimized/kudamalana-homepage-hero-v2-1672-814954a83a.webp 1672w"
   },
   "/factory-ai/kudamalana-solar-roof-aerial.webp": {
+    "sourceHash": "918b7d5ecf6ce9f335164dd72369fb0b117fd406c0a0b3e06176c4ccc34a1c57",
     "width": 1672,
     "height": 940,
     "src": "/optimized/kudamalana-solar-roof-aerial-640-610f46c7b5.webp",
     "srcSet": "/optimized/kudamalana-solar-roof-aerial-320-fc5ed1044f.webp 320w, /optimized/kudamalana-solar-roof-aerial-640-610f46c7b5.webp 640w, /optimized/kudamalana-solar-roof-aerial-960-3716816bf4.webp 960w, /optimized/kudamalana-solar-roof-aerial-1672-ed7ac7e989.webp 1672w"
   },
   "/factory-ai/kudamalana-solar-roof-close.webp": {
+    "sourceHash": "851060e6357e1d318f302a054e8084e4b4bdadfff3067ad27b5c9c5d93b40662",
     "width": 1672,
     "height": 941,
     "src": "/optimized/kudamalana-solar-roof-close-640-fc85770ddb.webp",
     "srcSet": "/optimized/kudamalana-solar-roof-close-320-cafb3b09ea.webp 320w, /optimized/kudamalana-solar-roof-close-640-fc85770ddb.webp 640w, /optimized/kudamalana-solar-roof-close-960-d729e21d62.webp 960w, /optimized/kudamalana-solar-roof-close-1672-c10102bac7.webp 1672w"
   },
   "/header-art/contact.webp": {
+    "sourceHash": "b221b6484ff0819c415ba52124b4afaec0634a63fe7ef4b69912e8ce8bcbf9bd",
     "width": 1672,
     "height": 941,
     "src": "/optimized/contact-640-7f4e93040b.webp",
     "srcSet": "/optimized/contact-320-0c22fe5233.webp 320w, /optimized/contact-640-7f4e93040b.webp 640w, /optimized/contact-960-aec2e04375.webp 960w, /optimized/contact-1672-af866a9da9.webp 1672w"
   },
   "/header-art/estate-factory.webp": {
+    "sourceHash": "04491ca401fa5ae9d94939133583e5e1a3c0b80192bc3b24fbfd13de56fd3df1",
     "width": 1672,
     "height": 941,
     "src": "/optimized/estate-factory-640-0ce256db84.webp",
     "srcSet": "/optimized/estate-factory-320-bb22a9dcad.webp 320w, /optimized/estate-factory-640-0ce256db84.webp 640w, /optimized/estate-factory-960-9d1b22fef6.webp 960w, /optimized/estate-factory-1672-386ffa2dd9.webp 1672w"
   },
   "/header-art/our-story.webp": {
+    "sourceHash": "b055042d50bc34f2212425d28af6ff5c5ca8b6f795754252beddbeb656459163",
     "width": 1672,
     "height": 941,
     "src": "/optimized/our-story-640-b6d2fcbdef.webp",
     "srcSet": "/optimized/our-story-320-c5f2d27b92.webp 320w, /optimized/our-story-640-b6d2fcbdef.webp 640w, /optimized/our-story-960-7fb7f0e499.webp 960w, /optimized/our-story-1672-199295aecf.webp 1672w"
   },
   "/header-art/quality.webp": {
+    "sourceHash": "04056b31f92201638e4d5ee73a0c81dcec06bd728e6f102880514cb850ef60e3",
     "width": 1672,
     "height": 941,
     "src": "/optimized/quality-640-184a511d7f.webp",
     "srcSet": "/optimized/quality-320-830b6d7b5a.webp 320w, /optimized/quality-640-184a511d7f.webp 640w, /optimized/quality-960-ad9564fed1.webp 960w, /optimized/quality-1672-20493ef1e7.webp 1672w"
   },
   "/header-art/sustainability.webp": {
+    "sourceHash": "2cbcdbc0ca51694858e395c611a7c5f9a8ed4182e366f820016fa30bb7f81392",
     "width": 1672,
     "height": 941,
     "src": "/optimized/sustainability-640-ee97a04cac.webp",
     "srcSet": "/optimized/sustainability-320-59112c0cdb.webp 320w, /optimized/sustainability-640-ee97a04cac.webp 640w, /optimized/sustainability-960-425ba21889.webp 960w, /optimized/sustainability-1672-d2da8435e3.webp 1672w"
   },
   "/header-art/teas.webp": {
+    "sourceHash": "d6820ae35a43be5930b03ef8e6d52ec0d688278ab3fe8bb8dd09d57d87f06f33",
     "width": 1672,
     "height": 941,
     "src": "/optimized/teas-640-9050b135ac.webp",
     "srcSet": "/optimized/teas-320-f23c0c22d7.webp 320w, /optimized/teas-640-9050b135ac.webp 640w, /optimized/teas-960-c2a3859c8a.webp 960w, /optimized/teas-1672-727776441c.webp 1672w"
   },
   "/header-art/trade.webp": {
+    "sourceHash": "b28a637b15b56ed872d9b301ce167dbe6226295a184664eed1bcf9869de028e1",
     "width": 1672,
     "height": 941,
     "src": "/optimized/trade-640-6592bb6be1.webp",
     "srcSet": "/optimized/trade-320-325cfaafbf.webp 320w, /optimized/trade-640-6592bb6be1.webp 640w, /optimized/trade-960-565a7f6d3f.webp 960w, /optimized/trade-1672-ff3cc3dc97.webp 1672w"
   },
   "/header-art/visit.webp": {
+    "sourceHash": "011f6f2656a69b87d76857fe8b0e66efd29e2e455cd9463321da0416125b75f7",
     "width": 1672,
     "height": 941,
     "src": "/optimized/visit-640-4deaa447cb.webp",
     "srcSet": "/optimized/visit-320-67edf853f6.webp 320w, /optimized/visit-640-4deaa447cb.webp 640w, /optimized/visit-960-46f587a8b2.webp 960w, /optimized/visit-1672-989b8f156b.webp 1672w"
   },
   "/product-photos/brew-by-charles-fbopf-ex-sp.png": {
+    "sourceHash": "e5a43a144afa94eaef4bb37a7ee4504b6c8d381f943e5542d369a613ab99456f",
     "width": 1122,
     "height": 1402,
     "src": "/optimized/brew-by-charles-fbopf-ex-sp-640-02544da354.webp",
     "srcSet": "/optimized/brew-by-charles-fbopf-ex-sp-320-4fd733b7b3.webp 320w, /optimized/brew-by-charles-fbopf-ex-sp-640-02544da354.webp 640w, /optimized/brew-by-charles-fbopf-ex-sp-960-89a370af47.webp 960w, /optimized/brew-by-charles-fbopf-ex-sp-1122-7985af8af0.webp 1122w"
   },
   "/product-photos/brew-by-charles-tin-150g.png": {
+    "sourceHash": "ddde00c81ab82f70a2e902a7586d5ea9dcca08ae3dd8d4b5f7f5e94f2bbaab3f",
     "width": 1024,
     "height": 1536,
     "src": "/optimized/brew-by-charles-tin-150g-640-8ffb1105e9.webp",
     "srcSet": "/optimized/brew-by-charles-tin-150g-320-38a188e95a.webp 320w, /optimized/brew-by-charles-tin-150g-640-8ffb1105e9.webp 640w, /optimized/brew-by-charles-tin-150g-960-8b535f80bb.webp 960w, /optimized/brew-by-charles-tin-150g-1024-6b45c77b66.webp 1024w"
   },
   "/product-photos/charles-brew-pouch.png": {
+    "sourceHash": "89cdb2fd431aef7d7c555314775f118356ca54f1266d47b7a655eb1029586097",
     "width": 1024,
     "height": 1536,
     "src": "/optimized/charles-brew-pouch-640-f122a535c7.webp",
     "srcSet": "/optimized/charles-brew-pouch-320-f40a7a00c4.webp 320w, /optimized/charles-brew-pouch-640-f122a535c7.webp 640w, /optimized/charles-brew-pouch-960-d360d0f721.webp 960w, /optimized/charles-brew-pouch-1024-43e01ec9b4.webp 1024w"
   },
   "/product-photos/eddies-taste-kraft-pouch.png": {
+    "sourceHash": "0c1caa16a92000a23d36790331f82a5e0fa07042f577aee22f35a6692aad422e",
     "width": 1024,
     "height": 1536,
     "src": "/optimized/eddies-taste-kraft-pouch-640-a8149384a6.webp",
     "srcSet": "/optimized/eddies-taste-kraft-pouch-320-966b711cde.webp 320w, /optimized/eddies-taste-kraft-pouch-640-a8149384a6.webp 640w, /optimized/eddies-taste-kraft-pouch-960-8fe0984d63.webp 960w, /optimized/eddies-taste-kraft-pouch-1024-1e1fd31fc2.webp 1024w"
   },
   "/product-photos/eddys-taste-pouch-200g.png": {
+    "sourceHash": "0ac9b0ca1a4627b9282d8c6590ee1bfe0467b666e4281c6420ccc77aae5da0c0",
     "width": 1122,
     "height": 1402,
     "src": "/optimized/eddys-taste-pouch-200g-640-3118dfd248.webp",
     "srcSet": "/optimized/eddys-taste-pouch-200g-320-e554066ef3.webp 320w, /optimized/eddys-taste-pouch-200g-640-3118dfd248.webp 640w, /optimized/eddys-taste-pouch-200g-960-c5adfb2810.webp 960w, /optimized/eddys-taste-pouch-200g-1122-032e041c37.webp 1122w"
   },
   "/product-photos/kudamalana-kahata-50g.png": {
+    "sourceHash": "049f78d6990bdf068c721f5a2b68d5959f0138a681c1fd0be56ab5a34e08339f",
     "width": 1086,
     "height": 1448,
     "src": "/optimized/kudamalana-kahata-50g-640-4b82d1818c.webp",
     "srcSet": "/optimized/kudamalana-kahata-50g-320-8af988ccb2.webp 320w, /optimized/kudamalana-kahata-50g-640-4b82d1818c.webp 640w, /optimized/kudamalana-kahata-50g-960-abc0ba3289.webp 960w, /optimized/kudamalana-kahata-50g-1086-1eff4d8256.webp 1086w"
   },
   "/brand/kudamalana-logo.png": {
+    "sourceHash": "39e599a13eca1b2d83e44ebc6ba1b254a854a2e80849904c9b6796590576a897",
     "width": 792,
     "height": 792,
     "src": "/optimized/kudamalana-logo-160-ed050c474e.webp",

@@ -1,8 +1,7 @@
-export const routes = [
-  "/", "/our-story", "/estate-factory", "/teas",
-  "/teas/brew-by-charles", "/teas/brew-by-charles-fbopf-ex-sp", "/teas/charles-brew", "/teas/eddys-taste",
-  "/teas/kudamalana-kahata", "/sustainability", "/quality", "/trade", "/visit", "/contact"
-];
+import { indexablePaths } from "../src/data/seo.js";
+
+// New public pages/products automatically receive responsive and SEO coverage.
+export const routes = indexablePaths;
 
 export const widths = [320, 360, 390, 430, 768, 820, 1024, 1100, 1280, 1440, 1920, 2560];
 export const boundaryWidths = [519, 520, 521, 819, 821, 899, 900, 901, 1099, 1101, 1179, 1180, 1181, 1399, 1400, 1401];

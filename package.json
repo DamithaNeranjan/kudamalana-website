@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "check": "npm run docs:check && npm run test:e2e",
+    "docs:check": "node scripts/check-docs.mjs",
     "dev": "vite",
     "images:optimize": "node scripts/optimize-images.mjs",
     "images:check": "node scripts/check-images.mjs",

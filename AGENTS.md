@@ -3,6 +3,32 @@
 Apply these repository-wide defaults to future fixes and features. Follow the
 user's current requirements and higher-priority instructions when they differ.
 
+## Automatic workflow for every change
+
+- Apply these defaults to ordinary requests such as "add a product" or "change
+  an image" without waiting for the user to request styling, responsiveness,
+  image optimization, SEO, testing, QA, or documentation work separately.
+- Before implementation, identify affected pages, shared components, user
+  journeys, assets, and indexing behavior using CONTRIBUTING's change matrix.
+  Implement the requested change and its necessary verification as one task.
+- For new products, public pages, or shared behavior, run `npm run check` after
+  the final relevant edit. It checks documentation, builds production output,
+  validates optimized assets, and runs all configured browser regressions.
+  Use the matrix's narrower checks for isolated/documentation-only changes.
+- Existing generic tests automatically include public routes and catalogue
+  products from the source data. Add acceptance tests for new interactions or
+  states that those tests cannot cover. Never treat automatic discovery as
+  proof that a new feature's unique behavior has been tested.
+- Close the loop: inspect affected responsive views, record actual results and
+  limitations in the handoff/QA report, and update the relevant existing guide
+  with any new maintenance rule or reusable failure lesson. State why a guide
+  needs no change when no new rule or behavior was introduced; do not invent
+  documentation edits just to tick a box.
+- Preserve these defaults during future instruction updates. Keep local
+  checks, GitHub CI results, deployed responses, and Search Console indexing
+  distinct. Do not commit, push, deploy, or change repository settings unless
+  requested; checks do not authorize those actions.
+
 ## Find the existing pattern first
 
 - Read the relevant parts of [README.md](README.md) and

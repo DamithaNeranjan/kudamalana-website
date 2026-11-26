@@ -20,6 +20,23 @@ may need to be pointed to it explicitly. See the
 for discovery details. Keep new lessons in the relevant guide so future changes
 benefit from them without relying on this chat's history.
 
+These defaults apply to ordinary content/feature requests; there is no need to
+repeat the responsive, styling, image, SEO, QA, or documentation requirements.
+Use `npm run check` as the complete local gate. It validates documentation,
+builds production output, checks optimized assets against their source hashes,
+and runs the current browser suite. New public routes and catalogue products
+are discovered automatically by the generic tests. Unique new interactions
+still need their own acceptance tests and visual review.
+
+[Website quality](.github/workflows/quality.yml) runs that same gate on GitHub
+pushes, pull requests, and manual dispatches, preserving test reports for 14
+days. It becomes active after the workflow is committed/pushed and Actions is
+enabled. To block merges, a repository administrator must separately require
+the **Build, images, SEO and browser checks** status in a branch rule/ruleset.
+No repository setting, push, or deployment is performed by adding these files.
+See [the contribution workflow](CONTRIBUTING.md#automatic-quality-gate) for setup,
+coverage, and documentation responsibilities.
+
 ## Technology
 
 - React 19 and Vite
@@ -174,6 +191,9 @@ HTML results. To select engines, use:
 npm run test:e2e -- --project=chromium --project=webkit
 ```
 
+`npm run check` adds local Markdown-link and documented-command checks before
+that complete flow. `npm run docs:check` is the lighter documentation-only check.
+
 The suite covers all public routes at 12 representative widths from 320 to 2560px
 and 16 additional breakpoint widths. It also checks navigation, gallery focus
 and controls, contact validation, every enquiry type, encoded email handoff,
@@ -182,7 +202,7 @@ and reflow at the CSS viewport equivalent of 200% desktop zoom. SEO checks cover
 unique titles/descriptions, crawlable HTML without JavaScript, matching canonical
 URLs after navigation, aliases for every public route, and sitemap/robots output.
 
-Run `npm run images:check` after a build to check all source/manifest dimensions,
+Run `npm run images:check` after a build to check source-content hashes, source/manifest dimensions,
 variant proportions and hashes, and matching generated assets in `dist/`.
 `npm run images:check -- qa-artifacts/image-audit.json` also saves a size report
 (create `qa-artifacts/` first). Browser image checks verify eager detail loading,
@@ -199,5 +219,10 @@ preview and run `npm run qa:capture -- baseline` before editing, then
 `npm run qa:capture -- updated` afterward. Captures and diagnostic reports go
 in ignored `qa-artifacts/`; browser results go in ignored `test-results/` and
 `playwright-report/`. Keep the baseline when comparing subsequent changes.
+Updated captures record added/modified/removed pages in `content-changes.json`
+for review, so authorized additions do not require editing the capture script.
+For a style-only change that must preserve all text, use
+`npm run qa:capture -- updated --strict-content`. Layout failures always fail the
+capture command. Google Maps is stubbed in these repeatable captures.
 
 See `QA_REPORT.md` for this change's verification results and environment limits.

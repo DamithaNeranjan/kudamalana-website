@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { routes, widths, boundaryWidths, visit, revealPage, inspectLayout } from "./site-helpers.js";
+import { products } from "../src/data/siteData.js";
 
 test.beforeEach(async ({ page }) => {
   // External map availability is checked separately; it must not make local
@@ -88,13 +89,38 @@ test("product detail photos stay inside their frames on small screens", async ({
   }
 });
 
+test("every catalogue product retains its own grade, image and enquiry flow", async ({ page }) => {
+  for (const route of ["/", "/teas"]) {
+    await visit(page, route);
+    const links = page.locator(".product-card");
+    expect(await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")))).toEqual(products.map((product) => `/teas/${product.slug}`));
+    for (const product of products) {
+      const card = page.locator(`.product-card[href="/teas/${product.slug}"]`);
+      await expect(card.locator(".product-card-grade")).toHaveText(`Grade ${product.grade}`);
+      await expect(card.locator("img")).toHaveAttribute("alt", product.images[0].alt);
+      await card.click();
+      await expect(page).toHaveURL(`/teas/${product.slug}`);
+      await expect(page.locator("h1")).toHaveText(product.name);
+      await expect(page.locator(".product-grade strong")).toContainText(product.grade);
+      await expect(page.locator(".product-photo.large img")).toHaveAttribute("alt", product.images[0].alt);
+      await page.getByRole("link", { name: "Enquire About This Tea" }).click();
+      await expect(page).toHaveURL("/contact");
+      await expect(page.getByRole("button", { name: "Prepare Email" })).toBeVisible();
+      await page.goBack({ waitUntil: "networkidle" });
+      await expect(page).toHaveURL(`/teas/${product.slug}`);
+      await page.goBack({ waitUntil: "networkidle" });
+      await expect(page).toHaveURL(route);
+    }
+  }
+});
+
 test("both Brew by Charles grades remain separate and reachable from both catalogues", async ({ page }) => {
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/", "/teas"]) {
       await visit(page, route);
       await revealPage(page);
-      await expect(page.locator(".product-card")).toHaveCount(5);
+      await expect(page.locator(".product-card")).toHaveCount(products.length);
       const pekoe = page.locator('.product-card[href="/teas/brew-by-charles"]');
       const extraSpecial = page.locator('.product-card[href="/teas/brew-by-charles-fbopf-ex-sp"]');
       await expect(pekoe.locator(".product-card-grade")).toHaveText("Grade PEKOE 1");
@@ -324,6 +350,18 @@ test("scroll reveals work with normal and reduced motion", async ({ page }) => {
   await page.reload();
   await expect(archive).toHaveCSS("opacity", "1");
   await expect.poll(async () => parseFloat(await page.locator(".page-hero-inner").evaluate((node) => getComputedStyle(node).animationDuration))).toBeLessThanOrEqual(0.00001);
+  await page.evaluate(() => {
+    window.routeScrollBehaviors = [];
+    const scrollTo = window.scrollTo.bind(window);
+    window.scrollTo = (...args) => {
+      window.routeScrollBehaviors.push(args[0]?.behavior || "auto");
+      scrollTo(...args);
+    };
+  });
+  await page.locator(".desktop-nav").getByRole("link", { name: "Teas", exact: true }).click();
+  await expect(page).toHaveURL("/teas");
+  await expect.poll(() => page.evaluate(() => window.routeScrollBehaviors.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.routeScrollBehaviors)).not.toContain("smooth");
 });
 
 test("keyboard focus and 200 percent desktop zoom equivalent reflow", async ({ page, browserName }) => {

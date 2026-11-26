@@ -268,3 +268,66 @@ WebKit, and distinguishes local build readiness from the live deployment.
   established. No Search Console account was accessed. These results are
   functional/responsive/SEO/asset checks, not a performance-score or full
   accessibility certification.
+
+## Automatic change workflow — 26 November 2026
+
+- Expanded AGENTS.md so ordinary product/image/feature requests inherit styling,
+  responsive, image, accessibility, SEO, testing, QA, and relevant documentation
+  responsibilities without repeated instructions. CONTRIBUTING defines the
+  impact → implementation → checks → visual review → guide-update flow. New
+  behavior needs appropriate acceptance coverage; guidance changes should
+  capture reusable lessons rather than duplicating entire checklists.
+- Added `npm run check` (documentation → build → image validation → browser
+  regressions) and `npm run docs:check`. The documentation checker validates local
+  file links and documented npm commands. Negative fixtures confirmed that a
+  broken link and unknown command fail, while valid documentation passes.
+  `qa-artifacts/check-quality-guards.mjs` records the exercised guard scenarios.
+- Added `.github/workflows/quality.yml` for push/pull-request/manual runs with
+  Node 24, locked dependencies, all three browser runtimes, read-only repository
+  permissions, and 14-day test-artifact retention. YAML parsing, configured
+  triggers/command/permissions, and the official actions' v7 tags were verified.
+  Added a PR template to record impact, checks, new acceptance cases, guide
+  updates or why none are needed, and delivery state.
+- Generic route tests now derive from `indexablePaths`; catalogue/image checks
+  use the product data without a fixed five-product count. The new generic
+  visitor-flow test exercises every product on Home/Teas, its grade/image,
+  detail page, enquiry CTA, and browser back navigation. Future data additions
+  therefore enter the existing checks automatically; unique new features still
+  require their own behavioral tests and visual review.
+- Optimizer output now includes SHA-256 source checksums for all 22 masters.
+  Image validation detects replacements that were not regenerated even when
+  dimensions remain identical. A changed-source fixture failed as expected,
+  then passed after exact restoration. All 85 WebP URLs/variants, image
+  dimensions, source imagery, site content, and CSS match the preceding commit;
+  the manifest change adds checksums only. `npm run images:optimize` passed.
+- Generalized the capture utility: it reports added/modified/removed pages in
+  `content-changes.json`, supports `--strict-content` for unchanged-copy work,
+  stubs Maps, and fails on layout defects. Removed the old hardcoded contact
+  replacements. An isolated no-baseline run recorded all 14 added pages and
+  passed 168 layout cases; a second strict run correctly rejected one added,
+  one modified, and one removed-page fixture while all 168 layout cases stayed
+  clean. Existing baselines were preserved. Evidence:
+  `qa-artifacts/capture-flow-check/verification.json`.
+- The first full gate passed 125/126 scenarios and caught a Firefox enquiry
+  click disrupted by route scrolling. JavaScript explicitly requested smooth
+  scrolling even with reduced motion enabled, overriding the CSS preference.
+  Corrected the route effect to use automatic scrolling under reduced motion
+  and retain the existing smooth behavior otherwise. Added a navigation-scroll
+  assertion to the motion regression and documented this maintenance lesson.
+  Initial failure evidence is in `qa-artifacts/quality-initial-report/`.
+- Rebuilt and ran catalogue/motion checks across all three engines:
+  `npm run test:e2e -- --grep 'every catalogue|scroll reveals' --output=qa-artifacts/quality-scroll-fix --reporter=line`.
+  All six passed. Final `npm run check` passes cleanly: documentation validation,
+  the 14-page production build, all 22 source checksums/85 optimized variants,
+  and **126 browser tests** (42 Chromium, 42 Firefox, 42 WebKit; 6.3 minutes).
+  This includes the final catalogue and reduced-motion assertions. Local file
+  links/npm command references and `git diff --check` also pass.
+- GitHub-hosted execution and required-status rules have not been activated or
+  verified: the workflow must first be committed/pushed with Actions enabled.
+  An administrator must separately require the documented job status to block
+  merges. No commit, push, repository-setting change, or deployment occurred.
+  Local tests run on Windows; Ubuntu CI still needs its first actual run.
+- Live hosting and Google's indexing status are intentionally separate from
+  the local/CI gate. No live audit or Search Console inspection was repeated
+  for this infrastructure change; the earlier deployment findings remain a
+  separate follow-up. Tests intercept email handoffs and never send enquiries.

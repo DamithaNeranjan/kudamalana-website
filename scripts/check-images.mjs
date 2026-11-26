@@ -13,6 +13,11 @@ for (const product of products) {
   }
 }
 for (const [source, image] of Object.entries(manifest)) {
+  // Factory/header variants come directly from PNG masters, as in the optimizer.
+  const primaryPath = /^\/(factory-ai|header-art)\//.test(source)
+    ? `assets${source.replace(/\.[^.]+$/, ".png")}` : `public${source}`;
+  const primary = await readFile(primaryPath);
+  assert.equal(image.sourceHash, createHash("sha256").update(primary).digest("hex"), `${source}: source changed; run npm run images:optimize and rebuild`);
   const master = await readFile(`public${source}`);
   const metadata = await sharp(master).metadata();
   assert.equal(image.width, metadata.width, `${source}: stale intrinsic width`);

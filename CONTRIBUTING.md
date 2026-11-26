@@ -31,6 +31,7 @@ generated HTML. Changing navigation can affect every route and keyboard flow.
 | Product/contact/navigation content | `src/data/siteData.js` |
 | Responsive image rendering and generated sizes | `src/ResponsiveImage.jsx`, `src/data/imageManifest.json` |
 | Image integrity and high-density selection | `scripts/check-images.mjs`, `tests/images.spec.js` |
+| Complete local/CI gate and documentation checks | `package.json`, `.github/workflows/quality.yml`, `scripts/check-docs.mjs` |
 | Canonicals and indexable routes | `src/data/seo.js` and the existing SEO records |
 | Static output and cPanel routing | `scripts/prerender.mjs`, `scripts/cpanel-config.mjs` |
 | Existing behavior and viewport checks | `tests/site.spec.js`, `tests/seo.spec.js`, `tests/site-helpers.js` |
@@ -61,6 +62,11 @@ do not establish correct visible scale or prevent cropping inside a frame.
 - Use semantic controls, meaningful accessible names, keyboard operation,
   visible focus, and deliberate focus management for overlays and validation.
   Check touch use and reduced-motion preferences as appropriate.
+- Honor reduced motion in JavaScript-driven scrolling as well as CSS. Explicit
+  `scrollTo({ behavior: "smooth" })` overrides the reduced-motion CSS rule and
+  can move a target during rapid route/enquiry interaction. Retain ordinary
+  smooth scrolling for users without that preference; keep the navigation-flow
+  and reduced-motion regressions when changing this behavior.
 - Keep content usable when text wraps, inputs contain long values, images load
   slowly or fail, the viewport rotates, or browser zoom changes. Fix constraints
   at their source instead of clipping the page to conceal a layout problem.
@@ -152,7 +158,53 @@ require rerunning the application's entire suite.
 For an authorized deployment, follow [CPANEL_DEPLOYMENT.md](CPANEL_DEPLOYMENT.md),
 rebuild any archive from the final `dist/`, and verify the deployed result.
 Instructions guide the work; tests and visual inspection provide evidence.
-Adding these documents does not install a CI gate or guarantee defect-free work.
+The workflow below automates repeatable checks; it cannot establish visual
+quality or guarantee defect-free work by itself.
+
+## Automatic quality gate
+
+The root AGENTS.md applies this workflow to ordinary requests without a reminder
+to test, preserve styles, optimize images, check SEO, or update guidance. Keep
+durable requirements there, detailed procedures in the existing guides, and
+dated outcomes in QA_REPORT.md. A new rule should explain the behavior to
+preserve and the failure it prevents, rather than restating an entire checklist.
+
+1. Identify impact using the change matrix. Reuse the closest existing pattern
+   and define the new behavior/states and acceptance scenarios before editing.
+2. Implement the requested change with its necessary responsive, accessibility,
+   asset, and metadata work. Preserve unrelated content and design decisions.
+3. Public routes in `src/data/seo.js` automatically receive all-route layout,
+   navigation, metadata, and sitemap checks. Products in `siteData.js` also
+   receive catalogue/detail/enquiry and image checks. Do not maintain a second
+   route/count list in generic tests. Add targeted tests for a new interaction,
+   integration, edge case, or failure that existing checks do not exercise.
+4. For product/public-route/shared changes run `npm run check`: documentation
+   links/commands → production build → source-hash/optimized-asset checks →
+   Chromium/Firefox/WebKit regressions. Use the matrix's narrower checks for an
+   isolated or documentation-only edit; never describe skipped coverage as run.
+5. Review before/after responsive views and changed interaction states. The
+   capture tool reports added/modified/removed content for deliberate review;
+   use `--strict-content` for style-only work. A green CI result cannot judge
+   package optical scale, copy accuracy, or visual consistency by itself.
+6. Update the relevant existing guide for any changed maintenance procedure or
+   new lesson. Record material QA evidence/limits and report the delivery state.
+   If no guide needs a change, briefly explain why in the handoff/PR instead of
+   making a meaningless edit. Use the PR template as the review record.
+
+`.github/workflows/quality.yml` runs `npm run check` for pushes, pull requests,
+and manual dispatch on Ubuntu with Node 24, locked dependencies, and all three
+browser runtimes. It retains test reports/traces for 14 days and does not deploy,
+send enquiries, modify source files, or audit the production host. Keep live
+checks separate so an older deployment does not fail an unrelated local change.
+
+After committing/pushing the workflow with Actions enabled, confirm its first
+run. To require passing checks before merge, an administrator can add
+**Build, images, SEO and browser checks** to the target branch's required status
+checks in GitHub rulesets/branch protection. This is a separate repository
+setting, not enabled merely by adding workflow YAML. Do not use `--no-verify`,
+skip tests, or weaken assertions to bypass a real failure. Diagnose expected
+platform differences and retain equivalent behavioral coverage, as with the
+documented Firefox scroll-container focus stop.
 
 ## Using the instructions in future tasks
 
@@ -163,9 +215,11 @@ does not discover repository instructions itself.
 
 A short task prompt is enough, for example:
 
-> Add [feature] following the project instructions. Reuse the existing design,
-> preserve unrelated behavior, and verify the affected responsive layouts and
-> user flows. Report the checks performed and any remaining limitations.
+> Add [feature].
+
+The established project instructions supply the quality workflow. Include only
+the feature's specific requirements, supplied assets, or intentional exceptions
+in the request; there is no need to paste this checklist each time.
 
 If an instruction changes in an already-running agent session, have it read the
 updated file explicitly, or start a fresh session so it discovers the new

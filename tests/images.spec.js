@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import { visit, revealPage } from "./site-helpers.js";
+import { products } from "../src/data/siteData.js";
 
 const manifest = JSON.parse(await readFile("src/data/imageManifest.json", "utf8"));
 
@@ -17,7 +18,7 @@ test("catalogue images use optimized sources sharp enough for high-density scree
           loading: image.loading, decoding: image.decoding,
           width: image.getBoundingClientRect().width, density: devicePixelRatio
         })));
-        expect(photos).toHaveLength(5);
+        expect(photos).toHaveLength(products.length);
         for (const photo of photos) {
           const entry = Object.values(manifest).find((entry) => entry.srcSet === photo.srcSet);
           expect(entry, photo.alt).toBeTruthy();
