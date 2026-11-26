@@ -148,7 +148,7 @@ test("both Brew by Charles grades remain separate and reachable from both catalo
 test("contact values and link destinations agree everywhere", async ({ page }) => {
   await visit(page, "/contact");
   for (const scope of [page.locator(".contact-card"), page.locator("footer")]) {
-    await expect(scope.getByRole("link", { name: "kudamalana.info@kudamalana.lk", exact: true })).toHaveAttribute("href", "mailto:kudamalana.info@kudamalana.lk");
+    await expect(scope.getByRole("link", { name: "info@kudamalana.lk", exact: true })).toHaveAttribute("href", "mailto:info@kudamalana.lk");
     await expect(scope.getByRole("link", { name: "(+94) 91 4203 449", exact: true })).toHaveAttribute("href", "tel:+94914203449");
     await expect(scope.getByRole("link", { name: "(+94) 71 1254 964", exact: true })).toHaveAttribute("href", "tel:+94711254964");
   }
@@ -317,7 +317,7 @@ test("every enquiry type prepares an encoded email without sending", async ({ pa
     await expect(page.locator(".form-error")).toHaveCount(0);
     const prepared = await page.evaluate(() => window.preparedEmails.at(-1));
     const url = new URL(prepared);
-    expect(url.pathname).toBe("kudamalana.info@kudamalana.lk");
+    expect(url.pathname).toBe("info@kudamalana.lk");
     expect(url.searchParams.get("subject")).toBe(`Kudamalana ${type}`);
     expect(url.searchParams.get("body")).toBe(`Name: ${name}\nEmail: ${email}\nEnquiry type: ${type}\n\n${message}`);
   }

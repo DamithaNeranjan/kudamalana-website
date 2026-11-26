@@ -162,7 +162,7 @@ for (const { slug, name, grade, sizes, imageNames } of families) {
         await message.fill(`${await message.inputValue()}\nPlease share availability & details.`);
         await page.getByRole("button", { name: "Prepare Email" }).click();
         const prepared = new URL(await page.evaluate(() => window.preparedPackEmail));
-        expect(prepared.pathname).toBe("kudamalana.info@kudamalana.lk");
+        expect(prepared.pathname).toBe("info@kudamalana.lk");
         expect(prepared.searchParams.get("subject")).toBe("Kudamalana Retail purchase");
         expect(prepared.searchParams.get("body")).toContain(`${name} (${size}).\nPlease share availability & details.`);
         expect(prepared.searchParams.get("body")).toContain("Pack QA — ශ්‍රී ලංකා");

@@ -665,3 +665,31 @@ WebKit, and distinguishes local build readiness from the live deployment.
 - Verification used local Windows browser emulation. Physical devices, remote
   CI, deployed appearance, actual email delivery, and Search Console state were
   not verified. No commit, push, or deployment was performed.
+
+## Contact mailbox changed to info@kudamalana.lk — 26 November 2026
+
+- Updated `estate.email` to `info@kudamalana.lk`. Contact, every shared footer,
+  `mailto:` links, and all prepared enquiry emails use this shared value.
+  Updated README's current mailbox and existing independent recipient/link
+  expectations in the contact, multi-pack, and single-pack browser regressions.
+  Historical report entries retain their dated mailbox values. Approved product
+  artwork, other site copy, styling, and Prepare Email behavior are unchanged.
+- `npm run build` passed. `node qa-artifacts/audit-email-change.mjs` verified
+  the new mail links in all 14 public HTML pages and the absence of the former
+  mailbox from their generated text. Captured two matching baseline Contact
+  views at 375/1440px and four updated views at 320/375/820/1440px; contact/footer
+  links, wrapping, image loading, and horizontal layout checks passed.
+  Evidence: `qa-artifacts/email-change-before/` and `qa-artifacts/email-change-after/`.
+- The focused browser run passed **30 tests** (10 each in Chromium, Firefox,
+  and WebKit; 1.5 minutes). It covers contact links, every enquiry type, all
+  product-pack recipient contexts, and responsive Contact/Trade/Visit pages
+  across the standard 12 widths. Prepared-email handoffs are intercepted; no
+  enquiries were sent. The exact command/filter is recorded in
+  `qa-artifacts/email-change-after/browser-command.txt`; browser artifacts are
+  under `qa-artifacts/email-change-browser-results/`.
+- Used focused checks for this isolated data change; application interaction
+  and stylesheet code are untouched, so the full 192-test suite was not rerun.
+  No new maintenance rule was introduced beyond README's updated mailbox.
+  Final `npm run docs:check` and `git diff --check` passed. Verification is local
+  browser emulation; actual delivery, physical devices, remote CI, and live
+  deployment were not verified. No commit, push, or deployment was performed.

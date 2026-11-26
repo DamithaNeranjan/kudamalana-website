@@ -46,7 +46,7 @@ coverage, and documentation responsibilities.
 - Intersection Observer-based scroll reveals with reduced-motion support
 - Lazy-loaded Google Maps embed and directions link for the factory location
 - Frontend-only enquiry forms that open a prefilled email to
-  `kudamalana.info@kudamalana.lk`
+  `info@kudamalana.lk`
 
 ## Local development
 
