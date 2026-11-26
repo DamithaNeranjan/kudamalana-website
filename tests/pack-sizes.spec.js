@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { visit, revealPage, inspectLayout } from "./site-helpers.js";
 
+const imageManifest = JSON.parse(await readFile("src/data/imageManifest.json", "utf8"));
 const origin = "https://www.web.kudamalana.lk";
 // Explicit acceptance fixtures keep a missing family/size from silently losing coverage.
 const families = [
@@ -27,7 +29,10 @@ for (const { slug, name, grade, sizes, imageNames } of families) {
     async function expectPack(page, size) {
       await expect(page.getByRole("radio", { name: size, exact: true })).toBeChecked();
       await expect(mainPhoto(page)).toHaveAttribute("alt", `${name} ${grade} tea ${size} pack`);
-      await expect.poll(() => mainPhoto(page).evaluate((image) => image.currentSrc)).toContain(`/optimized/${imageNames[size]}-`);
+      const image = imageManifest[`/product-photos/${imageNames[size]}.png`];
+      await expect(mainPhoto(page)).toHaveAttribute("srcset", image.srcSet);
+      const variants = image.srcSet.split(", ").map((variant) => variant.split(" ")[0]);
+      await expect.poll(async () => variants.includes(new URL(await mainPhoto(page).evaluate((photo) => photo.currentSrc)).pathname)).toBe(true);
       await mainPhoto(page).evaluate((image) => image.decode());
     }
 

@@ -519,3 +519,64 @@ WebKit, and distinguishes local build readiness from the live deployment.
   devices, actual email delivery, remote CI, deployed HTTP responses, and Search
   Console indexing were not verified. No live hosting audit was repeated for
   these display/enquiry changes. No commit, push, or deployment was performed.
+
+## Approved product photos with cleared price values — 26 November 2026
+
+- Replaced Kahata 50g, 500g, and 1kg and Eddy's Taste 500g and 1kg with the five
+  supplied `Gen Image - Price Details Removed.png` files. Copied each master
+  byte-for-byte, verified against its source SHA-256, and retained its existing
+  public filename. All five remain 1086×1448 with the same aspect ratio.
+  Supplied label artwork is unmodified; the cleared numeric price/date/batch
+  fields remain as supplied. Eddy's Taste 200g and all other photos are unchanged.
+- Ran `npm run images:optimize`, generating 20 replacement WebPs and updated
+  source/content hashes. Removed 24 unreferenced, superseded variants belonging
+  only to these five filename families, including four older Kahata 50g exports.
+  Public assets and the fresh build now contain only the 20 approved variants
+  for these photos. Old files and references are absent from `dist/`; the other
+  21 manifest entries are unchanged. Audit evidence:
+  `qa-artifacts/price-free-photo-update/release-audit.json`.
+- Application components, stylesheet, product copy/weights, enquiry behavior,
+  routes, metadata, and canonicals are unchanged. No responsive styling fix was
+  needed. Strengthened pack-photo assertions in `tests/pack-sizes.spec.js` to
+  require the current manifest's exact `srcset` and selected asset URL; checking
+  only a filename prefix could accept an obsolete photo with an old hash.
+- The production build passed and still generates 14 public pages plus its
+  non-indexable error page. `npm run images:check -- qa-artifacts/price-free-photo-update/image-audit.json`
+  passed all 26 source/101 WebP checks, including hashes, proportions, dimensions,
+  and identical built copies. `node qa-artifacts/audit-price-photo-release.mjs`
+  passed exact-source, unchanged-image, retired-file, and generated-reference checks.
+- Updated the existing image checklist with approved-master and obsolete-variant
+  checks, and the cPanel guide with removal of retired public files during an
+  authorized upload. Uploading over an old deployment does not remove deleted
+  hashed assets. README, CONTRIBUTING, and AGENTS already cover this asset-only
+  workflow and need no new UI/route instructions.
+- Captured 16 baseline and 128 final Home, Teas, and selected-pack detail views
+  across 320, 375, 516, 520, 521, 768, 820, 821, 1180, 1181, 1280, 1400, 1401,
+  1440, 1920, and 2560px. All capture audits passed without overflow, clipped
+  text, or broken images. Reviewed the cleared fields, all five replacement
+  packs, thumbnails, complete seals/bases, and neighboring catalogue scale.
+  The 16 matching before/after views retain identical page text and captured
+  layout dimensions. Evidence: `qa-artifacts/price-free-photos-before/`,
+  `qa-artifacts/price-free-photos-after/`, and
+  `qa-artifacts/price-free-photo-update/capture-comparison.json`. Commands:
+  `node qa-artifacts/capture-price-free-photos.mjs before`,
+  `node qa-artifacts/capture-price-free-photos.mjs after`, and
+  `node qa-artifacts/compare-price-photo-captures.mjs`.
+- The targeted browser run passed **96 tests** (32 each in Chromium, Firefox,
+  and WebKit; 6.3 minutes, no failures). It includes all image, multi-pack, and
+  SEO scenarios plus responsive Home/Teas/affected details, card-width and photo
+  containment, all-product enquiry flow, and normal/reduced-motion checks.
+  Pack containment covers 19 viewport/orientation/zoom-equivalent configurations;
+  high-density source checks include 2× screens. Email handoffs were intercepted.
+  The exact `npx playwright test` command/filter is recorded in
+  `qa-artifacts/price-free-photo-update/browser-command.txt`; browser evidence is
+  under `qa-artifacts/price-photo-browser-results/`. Used the change matrix's
+  focused image-replacement checks; the complete 192-test application suite was
+  not rerun for this asset-only change. Final `npm run docs:check` and
+  `git diff --check` passed after the report update.
+- Verification is local Windows browser emulation. Physical devices, actual
+  mail delivery, remote CI, deployed image responses/cache invalidation, and
+  Search Console indexing were not verified. The new build and retired-file
+  removals still need an authorized deployment before changing the live site;
+  previously cached browser/CDN copies require refresh. No commit, push, or
+  deployment was performed.

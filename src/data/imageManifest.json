@@ -133,18 +133,18 @@
     "srcSet": "/optimized/eddies-taste-kraft-pouch-320-966b711cde.webp 320w, /optimized/eddies-taste-kraft-pouch-640-a8149384a6.webp 640w, /optimized/eddies-taste-kraft-pouch-960-8fe0984d63.webp 960w, /optimized/eddies-taste-kraft-pouch-1024-1e1fd31fc2.webp 1024w"
   },
   "/product-photos/eddys-taste-1kg.png": {
-    "sourceHash": "6420997179e1a205ae104743a5dfb71fcbf4e0cb336848c264d30f1662dcd242",
+    "sourceHash": "287da7aebd2747a9634262d712ef21f6d39391f789e0e6241071d1fa4950dc84",
     "width": 1086,
     "height": 1448,
-    "src": "/optimized/eddys-taste-1kg-640-70a11f2772.webp",
-    "srcSet": "/optimized/eddys-taste-1kg-320-cb1a447ec1.webp 320w, /optimized/eddys-taste-1kg-640-70a11f2772.webp 640w, /optimized/eddys-taste-1kg-960-82132336e2.webp 960w, /optimized/eddys-taste-1kg-1086-9e7caea5c7.webp 1086w"
+    "src": "/optimized/eddys-taste-1kg-640-11128a4803.webp",
+    "srcSet": "/optimized/eddys-taste-1kg-320-f8dc10ed30.webp 320w, /optimized/eddys-taste-1kg-640-11128a4803.webp 640w, /optimized/eddys-taste-1kg-960-25c28df28b.webp 960w, /optimized/eddys-taste-1kg-1086-311eb158e7.webp 1086w"
   },
   "/product-photos/eddys-taste-500g.png": {
-    "sourceHash": "285a52be0f7b058c1eaecbf851f9621280f3c1772385334c1d3a70bb76380016",
+    "sourceHash": "dad675df85a18b77a0ac0b847a487da706f50a2fa456bfa79c997596bd26a55a",
     "width": 1086,
     "height": 1448,
-    "src": "/optimized/eddys-taste-500g-640-fc465a404c.webp",
-    "srcSet": "/optimized/eddys-taste-500g-320-af66936f2c.webp 320w, /optimized/eddys-taste-500g-640-fc465a404c.webp 640w, /optimized/eddys-taste-500g-960-e23f101ac4.webp 960w, /optimized/eddys-taste-500g-1086-f04de16b28.webp 1086w"
+    "src": "/optimized/eddys-taste-500g-640-21083e6c3d.webp",
+    "srcSet": "/optimized/eddys-taste-500g-320-506bcb4b05.webp 320w, /optimized/eddys-taste-500g-640-21083e6c3d.webp 640w, /optimized/eddys-taste-500g-960-62f894c8c2.webp 960w, /optimized/eddys-taste-500g-1086-3d9b917c2d.webp 1086w"
   },
   "/product-photos/eddys-taste-pouch-200g.png": {
     "sourceHash": "0ac9b0ca1a4627b9282d8c6590ee1bfe0467b666e4281c6420ccc77aae5da0c0",
@@ -154,25 +154,25 @@
     "srcSet": "/optimized/eddys-taste-pouch-200g-320-e554066ef3.webp 320w, /optimized/eddys-taste-pouch-200g-640-3118dfd248.webp 640w, /optimized/eddys-taste-pouch-200g-960-c5adfb2810.webp 960w, /optimized/eddys-taste-pouch-200g-1122-032e041c37.webp 1122w"
   },
   "/product-photos/kudamalana-kahata-1kg.png": {
-    "sourceHash": "9900d62b6e25d816d3f0d4f1fc5ea3d54b702e4a624962ee522286b71092e113",
+    "sourceHash": "5d2f7c55f17fe37254280dc25cbc13cf0682e87824e50130d06319746a1742c2",
     "width": 1086,
     "height": 1448,
-    "src": "/optimized/kudamalana-kahata-1kg-640-0a03394d16.webp",
-    "srcSet": "/optimized/kudamalana-kahata-1kg-320-567fcde1e4.webp 320w, /optimized/kudamalana-kahata-1kg-640-0a03394d16.webp 640w, /optimized/kudamalana-kahata-1kg-960-0d53093bf3.webp 960w, /optimized/kudamalana-kahata-1kg-1086-e0a6947f0c.webp 1086w"
+    "src": "/optimized/kudamalana-kahata-1kg-640-6591c12a94.webp",
+    "srcSet": "/optimized/kudamalana-kahata-1kg-320-9e539f9d3f.webp 320w, /optimized/kudamalana-kahata-1kg-640-6591c12a94.webp 640w, /optimized/kudamalana-kahata-1kg-960-512bc26f88.webp 960w, /optimized/kudamalana-kahata-1kg-1086-4eeb1c1dd0.webp 1086w"
   },
   "/product-photos/kudamalana-kahata-500g.png": {
-    "sourceHash": "93c7234dd01259624b8879683b1c02286575dcff6a71f9b2bf23c32b2abe0a30",
+    "sourceHash": "e3b7184e2976ea7661eaa1b26b6ddfbec9993b0932578538aa6f1e6107aa9954",
     "width": 1086,
     "height": 1448,
-    "src": "/optimized/kudamalana-kahata-500g-640-81b5c731d1.webp",
-    "srcSet": "/optimized/kudamalana-kahata-500g-320-2466905f60.webp 320w, /optimized/kudamalana-kahata-500g-640-81b5c731d1.webp 640w, /optimized/kudamalana-kahata-500g-960-4c0c73c592.webp 960w, /optimized/kudamalana-kahata-500g-1086-fc83a0317b.webp 1086w"
+    "src": "/optimized/kudamalana-kahata-500g-640-7097060d57.webp",
+    "srcSet": "/optimized/kudamalana-kahata-500g-320-91317e430a.webp 320w, /optimized/kudamalana-kahata-500g-640-7097060d57.webp 640w, /optimized/kudamalana-kahata-500g-960-7dc6a0eb0c.webp 960w, /optimized/kudamalana-kahata-500g-1086-d54226e123.webp 1086w"
   },
   "/product-photos/kudamalana-kahata-50g.png": {
-    "sourceHash": "049f78d6990bdf068c721f5a2b68d5959f0138a681c1fd0be56ab5a34e08339f",
+    "sourceHash": "1f2dfbee7107418fa2496a8e6fe26ffb737ed0c5dac211bef6dda50f6d19d81e",
     "width": 1086,
     "height": 1448,
-    "src": "/optimized/kudamalana-kahata-50g-640-4b82d1818c.webp",
-    "srcSet": "/optimized/kudamalana-kahata-50g-320-8af988ccb2.webp 320w, /optimized/kudamalana-kahata-50g-640-4b82d1818c.webp 640w, /optimized/kudamalana-kahata-50g-960-abc0ba3289.webp 960w, /optimized/kudamalana-kahata-50g-1086-1eff4d8256.webp 1086w"
+    "src": "/optimized/kudamalana-kahata-50g-640-6a6d636bd1.webp",
+    "srcSet": "/optimized/kudamalana-kahata-50g-320-27f2f58b4b.webp 320w, /optimized/kudamalana-kahata-50g-640-6a6d636bd1.webp 640w, /optimized/kudamalana-kahata-50g-960-eac0656cbf.webp 960w, /optimized/kudamalana-kahata-50g-1086-3a94e68c25.webp 1086w"
   },
   "/brand/kudamalana-logo.png": {
     "sourceHash": "39e599a13eca1b2d83e44ebc6ba1b254a854a2e80849904c9b6796590576a897",

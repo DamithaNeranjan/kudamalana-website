@@ -62,6 +62,11 @@ local/browser results are recorded in [QA_REPORT.md](QA_REPORT.md).
 5. Replace the old robots.txt and sitemap.xml with the generated files. Keep
    domain-verification files and unrelated host-managed files intact. No PHP
    or Sitejet files need to be deleted by this change.
+   For product-photo replacements that remove prices or other printed values,
+   also remove the superseded image files listed as deleted in the release diff
+   from the matching public asset paths. Uploading over existing files does not
+   delete old hashed WebPs. Verify the exact paths against the current manifest
+   and preserve unrelated assets; refresh cached HTML/CDN responses after upload.
 6. Confirm that the certificate and domain aliases serve
    `www.web.kudamalana.lk`. TLS succeeded for this address during diagnosis;
    the generated rules redirect its non-www alias and HTTP permanently to it.

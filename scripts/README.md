@@ -105,6 +105,9 @@ change mentions only Home.
 - [ ] Preserve the supplied image and label artwork. Do not recolor, crop,
   remove backgrounds, rewrite label text, or copy prices/contact details from
   the image into site copy unless requested. Keep unrelated content unchanged.
+- [ ] For an approved replacement with cleared prices or batch/date values,
+  use the supplied cleared master exactly. Verify the cleared fields in every
+  selected pack and thumbnail; do not restore older artwork from backups.
 - [ ] Review existing CSS overrides for that product before carrying them over
   to a replacement. Overrides may compensate for margins in an older source.
 
@@ -230,6 +233,14 @@ change mentions only Home.
   products; preserve unrelated work already present in the checkout.
 - [ ] Commit generated variants with the manifest so every referenced URL exists.
   Do not rename an old hashed file to reuse its URL for different image content.
+- [ ] When an image is replaced to remove displayed information, retire its
+  superseded optimized copies from public assets as well as replacing the master.
+  Compare the old/new manifest, verify each candidate is unreferenced and belongs
+  to the intended product filename, and remove only those obsolete files. The
+  optimizer writes new hashes but does not prune old variants. Check that fresh
+  build output contains only the approved variants for those product photos.
+  Match the browser's selected `currentSrc`/`srcset` to the current manifest;
+  a matching product filename prefix alone can still identify an obsolete image.
 - [ ] Build again if source assets, mappings, the manifest, or styles changed
   after the last successful build. Deploy the current `dist/` contents, including
   generated HTML and hashed assets. Updating only the source PNG does not update
