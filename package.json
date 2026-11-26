@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "vite",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test:e2e": "npm run build && playwright test",
     "test:e2e:report": "playwright show-report",
-    "qa:capture": "node scripts/capture-site.mjs"
+    "qa:capture": "node scripts/capture-site.mjs",
+    "seo:check-live": "node scripts/check-deployment.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.3",

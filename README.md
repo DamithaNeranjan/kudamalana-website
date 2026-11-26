@@ -75,6 +75,20 @@ page-header artwork masters in `assets/header-art`, product photos in
 See `scripts/README.md` for the optimization workflow and
 the README files within `assets` for internal image provenance.
 
+### Updating product images
+
+Follow the [product-image update checklist](scripts/README.md#product-image-update-checklist)
+for every replacement. Check Home, Teas, and the product detail page together:
+an image can load correctly while still looking oversized or being clipped.
+Preserve equal card widths, comparable visible package scale, the existing
+theme, and responsive behavior. Review source-specific zoom rules whenever the
+image composition changes; listing-image adjustments must not resize the
+detail-page photo unintentionally.
+
+Regenerate responsive variants and the production build, then verify phone,
+tablet, and desktop views before committing or deploying. The checklist includes
+the required visual checks, regression commands, and known failure cases.
+
 The homepage hero framing is controlled in CSS so the factory remains visible
 beside the text overlay. Adjust its crop and position in `src/styles.css` rather
 than regenerating the source image for layout-only changes.
@@ -106,8 +120,17 @@ fields together if the public factory listing changes.
 
 ## Publishing
 
-The project is configured for local development and production builds only. No
-hosting or publishing workflow is included.
+`npm run build` produces a cPanel-ready static website in `dist/`, including
+pre-rendered HTML for all 13 public pages, a non-indexable error page, a sitemap,
+robots.txt, and Apache/LiteSpeed rules. The browser hydrates the existing React
+pages to retain navigation, forms, and animation behavior. Node.js is needed for
+the build only, not on the production host.
+
+The preferred origin is `https://www.web.kudamalana.lk`, configured once in
+`src/data/seo.js`. See `CPANEL_DEPLOYMENT.md` for uploading, merging the hosting
+rules, and Search Console follow-up. Run `npm run seo:check-live` after deploying
+to check public content, canonical URLs, redirects, real 404s, and the API's
+indexing exclusion. This script is read-only; it does not deploy anything.
 
 ## Browser regression tests
 

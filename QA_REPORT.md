@@ -97,3 +97,32 @@
   photos at 11 widths from 320–820px (88 route/viewport/browser cases), including
   375px. Inspected screenshots from both engines show the complete tin base.
   Production build and whitespace checks pass.
+
+## Indexing correction — 28 October 2026
+
+- Live checks confirmed missing canonicals on both public hostnames, identical
+  empty initial app HTML on valid and invalid URLs, a successful response for
+  the literal Sitejet template path, and a public Sitejet API documentation
+  endpoint. The live sitemap used the non-preferred hostname.
+- Added static HTML generation for all 13 pages, matching metadata during
+  client navigation, the preferred `https://www.web.kudamalana.lk` origin,
+  canonical-only sitemap/robots output, and a non-indexable error page.
+- Generated cPanel/LiteSpeed configuration includes permanent hostname/URL
+  redirects, explicit public routes, real 404s, and a `noindex, nofollow` header
+  for an existing api.php. Missing products now remain error pages instead of
+  redirecting to the catalogue.
+- Full production build and **74 tests passed** (37 Chromium, 37 WebKit).
+  Includes raw HTML without JavaScript, unique metadata, canonical consistency,
+  error statuses, sitemap/robots, hydration, responsive layouts, both product
+  sizing regressions, forms, navigation, gallery, and reduced motion.
+- All 13 pages' visible text is identical to the immediate pre-change baseline.
+  All 26 before/after screenshots at 375px and 1440px have identical dimensions
+  and no differing pixels above the 8/255 per-channel comparison tolerance.
+  Evidence: `qa-artifacts/seo-visual-comparison.json`.
+- Firefox retains the previously documented Windows startup limitation.
+  Apache/LiteSpeed rules are delivered and checked structurally; local HTTP
+  tests use matching Vite preview behavior. They have not been deployed or
+  executed on the user's cPanel server from this workspace. Verify with
+  `npm run seo:check-live` after upload. Search Console recrawling/indexing is
+  external and has not been validated.
+- Upload and Search Console instructions: `CPANEL_DEPLOYMENT.md`.

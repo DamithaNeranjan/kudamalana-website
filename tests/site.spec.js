@@ -13,6 +13,9 @@ for (const route of routes) {
   test(`responsive layout and assets: ${route}`, async ({ page }) => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" && /hydrat|Minified React error/i.test(message.text())) errors.push(message.text());
+    });
     page.on("response", (response) => {
       if (response.url().startsWith("http://127.0.0.1:4173") && response.status() >= 400) errors.push(`${response.status()}: ${response.url()}`);
     });
@@ -161,12 +164,13 @@ test("mobile menu closes on the current route and when resizing to desktop", asy
 });
 
 test("unknown routes and products recover correctly", async ({ page }) => {
-  await visit(page, "/missing-page");
+  expect((await page.goto("/missing-page")).status()).toBe(404);
   await expect(page.getByRole("heading", { name: "This page is not available" })).toBeVisible();
   await page.getByRole("link", { name: "Return Home" }).click();
   await expect(page).toHaveURL("/");
-  await visit(page, "/teas/missing-product");
-  await expect(page).toHaveURL(/\/teas$/);
+  expect((await page.goto("/teas/missing-product")).status()).toBe(404);
+  await expect(page).toHaveURL(/\/teas\/missing-product$/);
+  await expect(page.getByRole("heading", { name: "This page is not available" })).toBeVisible();
 });
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {

@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import ResponsiveImage from "./ResponsiveImage";
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useParams } from "react-router-dom";
 import {
   ArrowRight,
   Award,
@@ -29,16 +29,33 @@ import {
   images,
   navItems,
   products,
-  seo,
   timeline
 } from "./data/siteData";
+import { getPageMetadata } from "./data/seo.js";
 
-function usePageMeta(title, description) {
+function usePageMeta(pathname) {
   useEffect(() => {
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
-  }, [title, description]);
+    const metadata = getPageMetadata(pathname);
+    document.title = metadata.title;
+    for (const name of ["description", "robots"]) {
+      let meta = document.querySelector(`meta[name="${name}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = name;
+        document.head.appendChild(meta);
+      }
+      meta.content = metadata[name];
+    }
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (metadata.canonical) {
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = metadata.canonical;
+    } else canonical?.remove();
+  }, [pathname]);
 }
 
 function useScrollReveal(pathname) {
@@ -106,6 +123,7 @@ function PageShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
   const location = useLocation();
+  usePageMeta(location.pathname);
   useScrollReveal(location.pathname);
 
   useEffect(() => {
@@ -253,7 +271,6 @@ function ImagePanel({ image, className = "" }) {
 }
 
 function Home() {
-  usePageMeta(seo["/"].title, seo["/"].description);
 
   return (
     <>
@@ -332,7 +349,6 @@ function Home() {
 }
 
 function Story() {
-  usePageMeta(seo["/our-story"].title, seo["/our-story"].description);
   return (
     <StandardPage
       eyebrow="Our Story"
@@ -387,7 +403,6 @@ function Story() {
 }
 
 function EstateFactory() {
-  usePageMeta(seo["/estate-factory"].title, seo["/estate-factory"].description);
   const stages = [
     ["Leaf reception", "Freshly gathered tea leaves arrive at the factory for careful inspection."],
     ["Withering", "The leaves are gently withered to reduce moisture and prepare them for rolling."],
@@ -439,7 +454,6 @@ function EstateFactory() {
 }
 
 function Teas() {
-  usePageMeta(seo["/teas"].title, seo["/teas"].description);
   return (
     <StandardPage
       eyebrow="Teas"
@@ -456,18 +470,8 @@ function Teas() {
 
 function ProductDetail() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const product = products.find((item) => item.slug === slug);
-
-  useEffect(() => {
-    if (!product) navigate("/teas", { replace: true });
-  }, [navigate, product]);
-
-  const title = product ? `${product.name} ${product.grade} | Kudamalana Ceylon Tea` : seo["/teas"].title;
-  const description = product ? product.summary : seo["/teas"].description;
-  usePageMeta(title, description);
-
-  if (!product) return null;
+  if (!product) return <NotFound />;
 
   return (
     <StandardPage
@@ -501,7 +505,6 @@ function ProductDetail() {
 }
 
 function Sustainability() {
-  usePageMeta(seo["/sustainability"].title, seo["/sustainability"].description);
   const pillars = [
     {
       icon: <Sprout />,
@@ -546,7 +549,6 @@ function Sustainability() {
 }
 
 function Quality() {
-  usePageMeta(seo["/quality"].title, seo["/quality"].description);
   return (
     <StandardPage
       eyebrow="Quality & Certifications"
@@ -574,7 +576,6 @@ function Quality() {
 }
 
 function Trade() {
-  usePageMeta(seo["/trade"].title, seo["/trade"].description);
   const tradeCards = [
     ["Wholesale buyers", "Discuss volume needs, black-tea supply and factory documentation."],
     ["Importers & distributors", "Request information on capacity, food-safety certification and sample pathways."],
@@ -614,7 +615,6 @@ function Trade() {
 }
 
 function Visit() {
-  usePageMeta(seo["/visit"].title, seo["/visit"].description);
   return (
     <StandardPage
       eyebrow="Visit"
@@ -659,7 +659,6 @@ function Visit() {
 }
 
 function Contact() {
-  usePageMeta(seo["/contact"].title, seo["/contact"].description);
   return (
     <StandardPage
       eyebrow="Contact"
@@ -974,7 +973,6 @@ function EnquiryForm() {
 }
 
 function NotFound() {
-  usePageMeta("Page not found | Kudamalana Tea Estate", "The requested Kudamalana page could not be found.");
   return (
     <StandardPage
       eyebrow="Not Found"

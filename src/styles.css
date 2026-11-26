@@ -1813,12 +1813,6 @@ body {
   transform: translate(-50%, -50%);
 }
 
-.product-photo:not(.large).ruby .product-photo-stage img {
-  height: 112%;
-  max-width: 96%;
-  max-height: 112%;
-}
-
 .product-photo:not(.large).charles-pouch .product-photo-stage img {
   height: 108%;
   max-width: 94%;
