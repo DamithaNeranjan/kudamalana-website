@@ -85,7 +85,7 @@ The public catalogue contains these products:
 1. Brew by Charles - PEKOE 1, cylindrical tin
 2. Brew by Charles - FBOPF EX SP, premium Extra Special tin
 3. Charles Brew - FBOPF, red pouch
-4. Eddy's Taste - FBOPF, brown pouch
+4. Eddy's Taste - FBOPF, 200g brown pouch and 500g/1kg silver packs
 5. Kudamalana Kahata - BOPF, silver packs in 50g, 500g, and 1kg sizes
 
 Product content is centralized in `src/data/siteData.js`. Product card and
@@ -95,9 +95,14 @@ through `src/ResponsiveImage.jsx` and `src/data/imageManifest.json`.
 
 ### Pack sizes within one product
 
-Kahata's three packaging sizes share one catalogue card and the existing
-`/teas/kudamalana-kahata` detail page. Its 50g pack remains the default listing
-image. Each image record has a `packSize` label; the detail page uses native
+Packaging sizes share one catalogue card and the existing product detail page:
+
+| Product | Pack sizes | Default listing/detail image | Detail page |
+| --- | --- | --- | --- |
+| Kudamalana Kahata | 50g, 500g, 1kg | 50g | `/teas/kudamalana-kahata` |
+| Eddy's Taste | 200g, 500g, 1kg | 200g | `/teas/eddys-taste` |
+
+Each image record has a `packSize` label; the detail page uses native
 radio controls with thumbnails to display the selected pack at full size.
 The query string `?pack=500g` or `?pack=1kg` can retain/share a selection, while
 the canonical URL and sitemap keep the single clean product URL. Choosing sizes

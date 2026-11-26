@@ -132,6 +132,20 @@
     "src": "/optimized/eddies-taste-kraft-pouch-640-a8149384a6.webp",
     "srcSet": "/optimized/eddies-taste-kraft-pouch-320-966b711cde.webp 320w, /optimized/eddies-taste-kraft-pouch-640-a8149384a6.webp 640w, /optimized/eddies-taste-kraft-pouch-960-8fe0984d63.webp 960w, /optimized/eddies-taste-kraft-pouch-1024-1e1fd31fc2.webp 1024w"
   },
+  "/product-photos/eddys-taste-1kg.png": {
+    "sourceHash": "6420997179e1a205ae104743a5dfb71fcbf4e0cb336848c264d30f1662dcd242",
+    "width": 1086,
+    "height": 1448,
+    "src": "/optimized/eddys-taste-1kg-640-70a11f2772.webp",
+    "srcSet": "/optimized/eddys-taste-1kg-320-cb1a447ec1.webp 320w, /optimized/eddys-taste-1kg-640-70a11f2772.webp 640w, /optimized/eddys-taste-1kg-960-82132336e2.webp 960w, /optimized/eddys-taste-1kg-1086-9e7caea5c7.webp 1086w"
+  },
+  "/product-photos/eddys-taste-500g.png": {
+    "sourceHash": "285a52be0f7b058c1eaecbf851f9621280f3c1772385334c1d3a70bb76380016",
+    "width": 1086,
+    "height": 1448,
+    "src": "/optimized/eddys-taste-500g-640-fc465a404c.webp",
+    "srcSet": "/optimized/eddys-taste-500g-320-af66936f2c.webp 320w, /optimized/eddys-taste-500g-640-fc465a404c.webp 640w, /optimized/eddys-taste-500g-960-e23f101ac4.webp 960w, /optimized/eddys-taste-500g-1086-f04de16b28.webp 1086w"
+  },
   "/product-photos/eddys-taste-pouch-200g.png": {
     "sourceHash": "0ac9b0ca1a4627b9282d8c6590ee1bfe0467b666e4281c6420ccc77aae5da0c0",
     "width": 1122,

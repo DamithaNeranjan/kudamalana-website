@@ -252,7 +252,7 @@ export const products = [
     tagline: "Perfectly Blended. Wonderfully Enjoyed.",
     alternativeTagline: "The Perfect Blend for Every Moment.",
     summary:
-      "A carefully crafted blend of Sri Lankan black teas with a bright, full-bodied character and FBOPF grade.",
+      "A carefully crafted blend of Sri Lankan black teas with a bright, full-bodied character and FBOPF grade. Available in 200g, 500g and 1kg packs.",
     details:
       "Enjoy the rich character of Ceylon tea with Eddy's Taste FBOPF, a carefully crafted blend of Sri Lankan black teas. Its finely graded tea leaves produce a bright, rich-coloured infusion with a brisk, full-bodied flavour and satisfying strength. Ideal for everyday enjoyment, whether served plain or with milk.",
     facts: ["FBOPF", "Blended Ceylon tea", "Brisk and full-bodied", "Plain or with milk"],
@@ -260,7 +260,18 @@ export const products = [
     images: [
       {
         src: "/product-photos/eddys-taste-pouch-200g.png",
-        alt: "Eddy's Taste premium quality Pure Ceylon Tea packet"
+        alt: "Eddy's Taste FBOPF tea 200g pack",
+        packSize: "200g"
+      },
+      {
+        src: "/product-photos/eddys-taste-500g.png",
+        alt: "Eddy's Taste FBOPF tea 500g pack",
+        packSize: "500g"
+      },
+      {
+        src: "/product-photos/eddys-taste-1kg.png",
+        alt: "Eddy's Taste FBOPF tea 1kg pack",
+        packSize: "1kg"
       }
     ]
   },

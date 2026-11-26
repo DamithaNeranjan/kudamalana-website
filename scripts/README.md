@@ -22,7 +22,9 @@ The active product-image mapping is:
 - `brew-by-charles-tin-150g.png` - Brew by Charles PEKOE 1
 - `brew-by-charles-fbopf-ex-sp.png` - Brew by Charles FBOPF EX SP
 - `charles-brew-pouch.png` - Charles Brew
-- `eddys-taste-pouch-200g.png` - Eddy's Taste
+- `eddys-taste-pouch-200g.png` - Eddy's Taste 200g (default)
+- `eddys-taste-500g.png` - Eddy's Taste 500g
+- `eddys-taste-1kg.png` - Eddy's Taste 1kg
 - `kudamalana-kahata-50g.png` - Kudamalana Kahata 50g (default)
 - `kudamalana-kahata-500g.png` - Kudamalana Kahata 500g
 - `kudamalana-kahata-1kg.png` - Kudamalana Kahata 1kg
@@ -41,7 +43,8 @@ applies; production cache headers remain the hosting server's responsibility.
 
 Keep packaging sizes of the same tea/grade under one product record and URL.
 Add each supplied photograph to that product's `images` array with accurate
-`alt` and a unique `packSize` label (Kahata: `50g`, `500g`, `1kg`). Keep the first
+`alt` and a unique `packSize` label (Kahata: `50g`, `500g`, `1kg`; Eddy's Taste:
+`200g`, `500g`, `1kg`). Keep the first
 image as the default catalogue/detail view. Different grades still need their
 own product records; do not duplicate catalogue cards just for pack weights.
 
@@ -54,7 +57,11 @@ the existing product/contact routes and must not become extra sitemap entries.
 Initialize URL-dependent state after hydration to match the pre-rendered default
 and validate context against catalogue records before prefilling the form.
 Do not overwrite a message draft or copy printed prices, dates, or batch codes
-into site content. Extend `tests/pack-sizes.spec.js` for changed pack behavior.
+into site content. Extend the product-family fixtures in `tests/pack-sizes.spec.js`
+when adding packaging to another tea. The shared acceptance scenarios exercise
+both families explicitly, including their different default weights and source
+filenames; do not hardcode Kahata's 50g default into reusable behavior. Add new
+scenarios for behavior those shared checks do not cover.
 For pack-size groups, retain the all-width large-image containment rule
 (`height: 100%; min-height: 0; max-height: 100%`). Portrait image boxes can exceed
 a square frame at desktop widths too, even when mobile containment already

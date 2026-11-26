@@ -394,3 +394,64 @@ WebKit, and distinguishes local build readiness from the live deployment.
   behavior. Verification is local Windows browser emulation; physical devices,
   actual mail delivery, remote CI, production upload, and Google indexing were
   not verified for this addition. No commit, push, or deployment was performed.
+
+## Eddy's Taste packaging sizes — 26 November 2026
+
+- Added the supplied 500g and 1kg packs to the existing Eddy's Taste FBOPF
+  product, alongside its original 200g brown pouch. Home and Teas retain one
+  card with the 200g image and list all three sizes; the existing detail page
+  uses the same thumbnail radio chooser and selected-pack enquiry as Kahata.
+  The catalogue remains five teas and 14 public pages. No component, stylesheet,
+  animation, tea-grade, flavour-description, or tag changes were needed.
+- Copied the two 1086×1448 masters byte-for-byte (matching SHA-256 hashes),
+  generated eight hashed WebP variants, and regenerated the manifest. Artwork,
+  printed text, prices, batch codes, and dates were not edited or transcribed.
+  All 26 source checksums and 101 optimized variants pass dimensions, aspect
+  ratio, content-hash, and production-copy checks.
+- Reused the existing validated URL/enquiry behavior: 200g is the default,
+  non-default selections share/reload through `pack`, Back restores the chosen
+  pack, and Contact prefills an editable retail-purchase enquiry. Query aliases
+  keep the clean product/contact canonicals without new sitemap entries. The
+  prepared-email behavior is unchanged; test handoffs are intercepted.
+- Refactored the eight pack-size acceptance scenarios into explicit fixtures
+  for Kahata and Eddy's Taste. Both now verify their own default size, source
+  filenames, grade, catalogue links, responsive containment, radio/keyboard/touch
+  use, history, hydration, pre-rendered HTML, canonical/sitemap, and every pack's
+  correctly encoded enquiry. Explicit fixtures prevent missing data from
+  silently removing a family's acceptance coverage.
+- Updated README catalogue/pack documentation and the existing image guide's
+  asset mapping and shared-test instructions. CONTRIBUTING and AGENTS already
+  cover this same pack-size workflow; no new interaction or maintenance rule
+  requires changes to those guides. No route or cPanel configuration changes
+  were needed because the existing canonical page is retained.
+- Captured eight baseline views at 375/1440px, then 96 Home, Teas, Eddy's Taste
+  (each selected pack), and neighboring Kahata views across 16 widths: 320,
+  375, 516, 520, 521, 768, 820, 821, 1180, 1181, 1280, 1400, 1401, 1440,
+  1920, and 2560px. The capture audit found no horizontal overflow, clipped
+  text, or broken images. Visual comparisons confirmed the original listing
+  scale, equal mobile card widths, complete package seals/bases, clear selected
+  thumbnails, and established desktop/tablet layout. Kahata detail captures
+  at 375px and 1440px have identical before/after SHA-256 hashes.
+- `node qa-artifacts/check-eddy-normal-motion.mjs` passed six additional
+  detail/Contact views at 375×667, 568×320, and 1440×900, checking stable scroll
+  positions when selecting a pack, visible keyboard focus, unclipped content,
+  and correctly prefilled enquiry context. Evidence is saved under
+  `qa-artifacts/eddy-packs-before/`, `qa-artifacts/eddy-packs-after/`, and its
+  `normal-motion/` directory; the capture commands are
+  `node qa-artifacts/capture-eddy-packs.mjs before` and
+  `node qa-artifacts/capture-eddy-packs.mjs after`.
+- Final `npm run check` passed: documentation checks, the 14-page production
+  build, all 26 source/101 WebP asset checks, and **174 browser tests** (58 each
+  in Chromium, Firefox, and WebKit; 9.5 minutes, no failures). This includes all
+  public routes at the standard 12 widths from 320px to 2560px, pack-photo
+  containment across 19 viewport/orientation/zoom-equivalent configurations,
+  navigation/history, gallery focus/keyboard controls, form validation and
+  intercepted handoffs, metadata/raw HTML, redirects, sitemap, and genuine
+  non-indexable errors. `npm run docs:check` and `git diff --check` were repeated
+  after this report's final documentation edit and passed.
+- Verification used local Windows browser emulation, including touch/high-density
+  cases and 200% zoom-equivalent reflow. Physical devices, actual email delivery,
+  remote CI, deployed responses, and Search Console indexing were not verified.
+  No live audit was repeated for this data/asset addition; previous deployment
+  findings remain separate. No commit, push, repository-setting change, or
+  deployment was performed.
