@@ -204,7 +204,8 @@ test("desktop navigation, history, and all internal links", async ({ page }) => 
   await page.goForward();
   await expect(page).toHaveURL(/\/teas\/brew-by-charles$/);
   await page.getByRole("link", { name: "Enquire About This Tea" }).click();
-  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page).toHaveURL("/contact?product=brew-by-charles&pack=150g");
+  await expect(page.getByRole("textbox", { name: "Message", exact: true })).toHaveValue("I would like to enquire about Brew by Charles (150g).");
 });
 
 test("mobile menu closes on the current route and when resizing to desktop", async ({ page }) => {

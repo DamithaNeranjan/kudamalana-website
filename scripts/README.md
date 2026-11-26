@@ -19,9 +19,9 @@ resizing and compression only, without changing photo colors or sharpening.
 
 The active product-image mapping is:
 
-- `brew-by-charles-tin-150g.png` - Brew by Charles PEKOE 1
-- `brew-by-charles-fbopf-ex-sp.png` - Brew by Charles FBOPF EX SP
-- `charles-brew-pouch.png` - Charles Brew
+- `brew-by-charles-tin-150g.png` - Brew by Charles PEKOE 1, 150g
+- `brew-by-charles-fbopf-ex-sp.png` - Brew by Charles FBOPF EX SP, 100g
+- `charles-brew-pouch.png` - Charles Brew, 200g
 - `eddys-taste-pouch-200g.png` - Eddy's Taste 200g (default)
 - `eddys-taste-500g.png` - Eddy's Taste 500g
 - `eddys-taste-1kg.png` - Eddy's Taste 1kg
@@ -47,6 +47,17 @@ Add each supplied photograph to that product's `images` array with accurate
 `200g`, `500g`, `1kg`). Keep the first
 image as the default catalogue/detail view. Different grades still need their
 own product records; do not duplicate catalogue cards just for pack weights.
+
+Record confirmed weights with `packSize` even when only one pack exists. These
+products use the same catalogue metadata and validated enquiry context, with a
+static detail caption rather than unnecessary radio/thumbnail controls. Retain
+large-image containment for single-size products too: the PEKOE 1 tin's bottom
+was clipped at desktop widths before the shared containment rule applied to it.
+Single-size acceptance flows are covered in `tests/single-pack-sizes.spec.js`;
+keep their displayed weights, static HTML, and enquiry weights consistent.
+Adding `packSize` also makes a product's enquiry link carry validated context:
+update older bare-Contact assertions for that product, while ordinary Contact
+navigation must still open the general form.
 
 The detail chooser uses native radios/thumbnails and the shared large-image
 frame; the catalogue lists the available sizes without nested interactive

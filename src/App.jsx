@@ -763,7 +763,7 @@ function ProductGrid() {
             <small className="product-card-grade">Grade {product.grade}</small>
             {product.images.some((image) => image.packSize) && (
               <small className="product-card-sizes">
-                Packs: {product.images.filter((image) => image.packSize).map((image) => image.packSize).join(" · ")}
+                {product.images.filter((image) => image.packSize).length === 1 ? "Pack" : "Packs"}: {product.images.filter((image) => image.packSize).map((image) => image.packSize).join(" · ")}
               </small>
             )}
             <span>
@@ -890,7 +890,7 @@ function ProductVisual({ product, large = false, selectedImage, onPackChange }) 
 
   if (primaryImage) {
     return (
-      <figure className={`product-photo ${product.theme} ${large ? "large" : ""} ${packOptions.length > 1 ? "has-pack-options" : ""}`}>
+      <figure className={`product-photo ${product.theme} ${large ? "large" : ""} ${packOptions.length > 0 ? "has-pack-options" : ""}`}>
         <div className="product-photo-stage" id={large ? `product-photo-${product.slug}` : undefined}>
           <ResponsiveImage src={primaryImage.src} alt={primaryImage.alt} sizes={large ? "(max-width: 820px) 80vw, 430px" : "(max-width: 820px) 80vw, (max-width: 1180px) 36vw, (max-width: 1400px) 26vw, 20vw"} loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : "auto"} />
         </div>
@@ -917,6 +917,8 @@ function ProductVisual({ product, large = false, selectedImage, onPackChange }) 
               ))}
             </div>
           </fieldset>
+        ) : large && packOptions.length === 1 ? (
+          <figcaption className="product-pack-size">Pack size: {primaryImage.packSize}</figcaption>
         ) : large && product.images.length > 1 && (
           <div className="product-photo-strip" aria-label={`${product.name} product images`}>
             {product.images.map((image) => (

@@ -2463,7 +2463,8 @@ body {
   max-height: 100%;
 }
 
-.product-pack-options legend {
+.product-pack-options legend,
+.product-pack-size {
   margin-bottom: 12px;
   padding: 0;
   color: var(--copper);

@@ -82,9 +82,9 @@ npm run build
 
 The public catalogue contains these products:
 
-1. Brew by Charles - PEKOE 1, cylindrical tin
-2. Brew by Charles - FBOPF EX SP, premium Extra Special tin
-3. Charles Brew - FBOPF, red pouch
+1. Brew by Charles - PEKOE 1, 150g cylindrical tin
+2. Brew by Charles - FBOPF EX SP, 100g premium Extra Special tin
+3. Charles Brew - FBOPF, 200g red pouch
 4. Eddy's Taste - FBOPF, 200g brown pouch and 500g/1kg silver packs
 5. Kudamalana Kahata - BOPF, silver packs in 50g, 500g, and 1kg sizes
 
@@ -99,11 +99,16 @@ Packaging sizes share one catalogue card and the existing product detail page:
 
 | Product | Pack sizes | Default listing/detail image | Detail page |
 | --- | --- | --- | --- |
+| Brew by Charles PEKOE 1 | 150g | 150g | `/teas/brew-by-charles` |
+| Brew by Charles FBOPF EX SP | 100g | 100g | `/teas/brew-by-charles-fbopf-ex-sp` |
+| Charles Brew | 200g | 200g | `/teas/charles-brew` |
 | Kudamalana Kahata | 50g, 500g, 1kg | 50g | `/teas/kudamalana-kahata` |
 | Eddy's Taste | 200g, 500g, 1kg | 200g | `/teas/eddys-taste` |
 
-Each image record has a `packSize` label; the detail page uses native
-radio controls with thumbnails to display the selected pack at full size.
+Each image record has a `packSize` label, including single-size products.
+Catalogue cards show `Pack` for one size and `Packs` for multiple sizes. The
+detail page shows a static pack-size caption for one size, or native radio
+controls with thumbnails to display a selected pack at full size.
 The query string `?pack=500g` or `?pack=1kg` can retain/share a selection, while
 the canonical URL and sitemap keep the single clean product URL. Choosing sizes
 replaces the current history entry, so Back returns to the catalogue rather

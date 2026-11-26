@@ -455,3 +455,67 @@ WebKit, and distinguishes local build readiness from the live deployment.
   No live audit was repeated for this data/asset addition; previous deployment
   findings remain separate. No commit, push, repository-setting change, or
   deployment was performed.
+
+## Single-size product pack weights — 26 November 2026
+
+- Recorded the user-confirmed weights in the existing product image records:
+  Brew by Charles PEKOE 1, 150g; Brew by Charles FBOPF EX SP, 100g; Charles Brew
+  FBOPF, 200g. Home/Teas display singular `Pack` metadata for these products;
+  their detail pages display a static `Pack size` caption using the existing
+  metadata typography. Multi-size teas retain `Packs` and the existing radio
+  chooser. No redundant selector or thumbnail is added for a single size.
+- The shared enquiry flow now carries each single pack's known weight and
+  prefills an editable retail-purchase message. Product names, grades, copy,
+  image sources, listing scale, palette, and animation timing are retained.
+  Routes, titles/descriptions, canonical origin, and 14-entry sitemap are
+  unchanged; weights are present in pre-rendered HTML.
+- Baseline inspection found the bottom of the PEKOE 1 tin clipped in its square
+  desktop frame. Applied the existing all-width detail-photo containment rule
+  to products with any confirmed pack metadata, including single-size products.
+  Listing-photo rules and source files are unchanged. All 26 source hashes and
+  101 WebP variants pass asset validation; no image regeneration was necessary.
+- Added six explicit acceptance scenarios in `tests/single-pack-sizes.spec.js`
+  for the three products: catalogue/detail labels and grade identity, absence
+  of unnecessary selectors, phone/desktop photo containment, no-JavaScript
+  content, clean canonicals, direct/default/invalid pack URL fallback, enquiry
+  context, intercepted Unicode/multiline prepared emails, and Back navigation.
+- Updated README's catalogue/pack table and the image guide's single-pack
+  metadata, containment, and test instructions. CONTRIBUTING and AGENTS already
+  cover shared metadata, responsive verification, and validated enquiry flows;
+  their workflow needs no change for this extension.
+- Captured 21 baseline views at 375/820/1440px and 112 final Home, Teas, and
+  all five product-detail views across 16 widths: 320, 375, 516, 520, 521, 768,
+  820, 821, 1180, 1181, 1280, 1400, 1401, 1440, 1920, and 2560px. The audit
+  found no horizontal overflow, clipped text, or broken images. Visual review
+  confirmed the simple captions, listing scale, equal card widths, responsive
+  wrapping, and the complete tin base after containment correction. Eddy's
+  Taste and Kahata detail screenshots match their baselines byte-for-byte at
+  375, 820, and 1440px. Evidence: `qa-artifacts/single-packs-before/` and
+  `qa-artifacts/single-packs-after/`; captured with
+  `node qa-artifacts/capture-single-packs.mjs before` and
+  `node qa-artifacts/capture-single-packs.mjs after`.
+- `node qa-artifacts/check-single-packs-normal-motion.mjs` passed 18 additional
+  normal-motion detail/Contact views covering all three products at 375×667,
+  568×320, and 1440×900. Keyboard focus/Enter activation, single-size captions,
+  correct enquiry weights, wrapping, and image loading passed. Reports and
+  full-page captures are under the final capture's `normal-motion/` directory.
+- The initial full gate exposed an outdated generic navigation assertion that
+  expected a bare `/contact` after the PEKOE 1 enquiry CTA. The actual URL
+  correctly carried `product=brew-by-charles&pack=150g`; updated the assertion
+  and checked its prefilled message. Interrupted that run to correct the test
+  and restart the complete gate. The initial failure's trace/screenshot/context
+  are preserved in `qa-artifacts/single-packs-initial-navigation-failure/`.
+  Ordinary Contact navigation remains covered separately as a general enquiry.
+- Final `npm run check` passed cleanly: documentation validation, the 14-page
+  production build, 26 source/101 optimized-asset checks, and **192 browser
+  tests** (64 each in Chromium, Firefox, and WebKit; 9.9 minutes). This includes
+  all new single-pack cases, both multi-pack families, every public route's
+  responsive/SEO checks, navigation/history, gallery, validation, intercepted
+  emails, keyboard/touch behavior, and zoom-equivalent reflow. Repeated
+  `npm run docs:check` and `git diff --check` after the final report edit; both
+  passed.
+- Results establish local Windows browser-emulation coverage, including
+  responsive/high-density/touch cases and 200% zoom-equivalent reflow. Physical
+  devices, actual email delivery, remote CI, deployed HTTP responses, and Search
+  Console indexing were not verified. No live hosting audit was repeated for
+  these display/enquiry changes. No commit, push, or deployment was performed.

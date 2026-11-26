@@ -192,7 +192,8 @@ export const products = [
     images: [
       {
         src: "/product-photos/brew-by-charles-tin-150g.png",
-        alt: "Brew by Charles premium quality Pure Ceylon Tea tin"
+        alt: "Brew by Charles premium quality Pure Ceylon Tea tin",
+        packSize: "150g"
       }
     ]
   },
@@ -214,7 +215,8 @@ export const products = [
     images: [
       {
         src: "/product-photos/brew-by-charles-fbopf-ex-sp.png",
-        alt: "Brew by Charles FBOPF EX SP Pure Ceylon Tea tin"
+        alt: "Brew by Charles FBOPF EX SP Pure Ceylon Tea tin",
+        packSize: "100g"
       }
     ]
   },
@@ -237,7 +239,8 @@ export const products = [
     images: [
       {
         src: "/product-photos/charles-brew-pouch.png",
-        alt: "Charles Brew premium quality Pure Ceylon Tea pouch"
+        alt: "Charles Brew premium quality Pure Ceylon Tea pouch",
+        packSize: "200g"
       }
     ]
   },
