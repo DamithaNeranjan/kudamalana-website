@@ -8,6 +8,7 @@ the logo in `public/brand`. The original factory photographs remain in
 ```sh
 npm run images:optimize
 npm run build
+npm run images:check
 ```
 
 Commit the generated `public/optimized` files and `src/data/imageManifest.json`
@@ -18,7 +19,8 @@ resizing and compression only, without changing photo colors or sharpening.
 
 The active product-image mapping is:
 
-- `brew-by-charles-tin-150g.png` - Brew by Charles
+- `brew-by-charles-tin-150g.png` - Brew by Charles PEKOE 1
+- `brew-by-charles-fbopf-ex-sp.png` - Brew by Charles FBOPF EX SP
 - `charles-brew-pouch.png` - Charles Brew
 - `eddys-taste-pouch-200g.png` - Eddy's Taste
 - `kudamalana-kahata-50g.png` - Kudamalana Kahata
@@ -45,7 +47,7 @@ change mentions only Home.
 - [ ] Confirm the image belongs to the intended product. Inspect its aspect
   ratio, resolution, white/transparent margins, and how much of the canvas the
   actual package occupies. Equal file dimensions do not imply equal visual size.
-- [ ] Capture the existing four-card row at a desktop width and the affected
+- [ ] Capture the existing product-card row at a desktop width and the affected
   card/detail page on a phone. Compare before/after at the same viewport, zoom,
   and scroll position, after images and reveal animations have settled.
 - [ ] Preserve the supplied image and label artwork. Do not recolor, crop,
@@ -60,6 +62,16 @@ change mentions only Home.
   filename for a direct replacement; update `src/data/siteData.js` only when the
   mapping or appropriate alt text actually changes. Keep backups outside public
   asset folders; the optimizer processes every image in those folders.
+- [ ] For a new product or separate grade, add a record with its own ID, slug,
+  grade, description, tags, and image. Keep an existing grade's record/URL intact.
+  Products sharing a brand name must remain distinguishable by their grade
+  badges. Home and Teas must show the complete catalogue; check for fixed limits
+  that could silently hide another product. Review all grid rows at each size
+  when the product count changes, without resizing individual cards by name.
+- [ ] Add the new detail URL to `tests/site-helpers.js` and the README route list.
+  Verify its generated HTML, unique metadata/canonical, sitemap inclusion, and
+  keyboard-accessible links from both catalogues. Derive claims from supplied
+  product information; verify unfamiliar grade terminology before expanding it.
 - [ ] Run `npm run images:optimize`, then `npm run build`. Do not hand-edit
   generated hashes, `srcSet`, or intrinsic width/height in the manifest. The
   optimizer must derive them from the replacement image.
@@ -69,6 +81,10 @@ change mentions only Home.
 - [ ] Verify the manifest and loaded browser `currentSrc` reference the new
   hashed variants. Confirm successful image loading and the correct natural
   aspect ratio. A successful request for an old cached image is not sufficient.
+- [ ] Run `npm run images:check` after building. It checks every source/variant,
+  intrinsic dimensions, proportional scaling, WebP format, content hashes, and
+  byte-identical production copies. For a size report, pass an output path:
+  `npm run images:check -- qa-artifacts/image-audit.json` (create the folder first).
 
 ### 3. Preserve the card style and scope any sizing correction
 
@@ -113,6 +129,13 @@ change mentions only Home.
 - [ ] Verify equal card widths, intact text, consistent image scale, no
   horizontal scrolling, and no clipping inside the image/card frame. Page-level
   overflow checks alone missed earlier internal clipping and size mismatches.
+- [ ] Check 2× pixel density as well as normal density. Keep `ResponsiveImage`
+  `sizes` hints consistent with the grid's actual breakpoints. The current grid
+  has five columns above 1400px, three at 1181–1400px, two at 821–1180px, and one
+  below. An outdated 1100px image hint previously selected a 640px Charles Brew
+  image too small for its two-column display at 1180px on a 2× screen; the 1180px
+  hint and `tests/images.spec.js` now protect this case. Preserve CSS dimensions
+  and optical scale when correcting only download-resolution hints.
 - [ ] Verify the full package on the detail page at 375px and 320px, particularly
   its bottom edge. Confirm that a thumbnail-only fix leaves the large photo
   unchanged.
@@ -131,6 +154,11 @@ change mentions only Home.
   full-suite commands are in the root README. Use the full suite when shared
   application behavior changes. If an engine cannot run, record the actual
   browser coverage and limitation; do not report unexecuted checks as passing.
+- [ ] Run `npx playwright test tests/images.spec.js` for responsive source
+  selection and eager/lazy loading checks in all configured browsers. A new
+  product/shared-grid change requires the full `npm run test:e2e`, which also
+  runs the asset check. Actual Google indexing still requires live deployment
+  checks and Search Console; a local sitemap test establishes build readiness.
 - [ ] Inspect side-by-side screenshots manually. Automated geometry checks do
   not establish that the visible package looks proportionate to its neighbors.
   Save evidence in ignored `qa-artifacts/` or the test output directory.

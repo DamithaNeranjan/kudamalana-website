@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:check": "node scripts/check-images.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build && npm run images:check && playwright test",
     "test:e2e:report": "playwright show-report",
     "qa:capture": "node scripts/capture-site.mjs",
     "seo:check-live": "node scripts/check-deployment.mjs"

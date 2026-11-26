@@ -19,13 +19,39 @@ should be requested for indexing.
 
 ## Upload the build
 
+### Latest read-only check — 26 November 2026
+
+`npm run seo:check-live` reports **22 failed checks** against the current host:
+valid routes still return the 746-byte app shell without pre-rendered content;
+the home page and new FBOPF EX SP route have no canonical in the source HTML;
+non-www/HTTP requests do not permanently redirect to the preferred origin;
+invalid/template URLs return HTTP 200; api.php lacks its noindex header; and
+the sitemap/robots still advertise non-www URLs and omit the new product.
+`/contact` redirects to `/contact/`, contrary to the generated clean-URL policy.
+
+These responses show that the corrected local output/rules are not active at
+the public origin. They do not prove Google's current indexing decisions.
+The local build now contains 14 public pages; upload that complete current build
+and merge its rules before requesting indexing validation. Preserve host-managed
+files/settings. Review existing redirect rules or physical directories with the
+host if `/contact` continues redirecting after the explicit route rules are in
+place. The response snapshot is `qa-artifacts/live-indexing-audit.json`; dated
+local/browser results are recorded in [QA_REPORT.md](QA_REPORT.md).
+
+### Upload steps
+
 1. Back up the **document root for `web.kudamalana.lk`**, including its hidden
    `.htaccess`, current robots.txt, sitemap.xml, HTML, and assets. Find the
    document root under cPanel → Domains. Do not upload into the separate
    `kudamalana.lk` document root by mistake.
 2. Run `npm install` if needed, then `npm run build`. Upload the **contents** of
    `dist/` into the subdomain's document root, rather than nesting a `dist`
-   folder. The prepared ZIP has these same contents at its root.
+   folder. If using a ZIP, recreate it from this same final build and verify
+   that index.html, sitemap.xml, robots.txt, and hidden .htaccess are at its root.
+   An archive from a previous image/product change is not the current release.
+   Complete the applicable release checks in [CONTRIBUTING.md](CONTRIBUTING.md)
+   before packaging/uploading; `npm run test:e2e` includes the production build,
+   asset checks, and full browser suite.
 3. Enable **Show Hidden Files** in File Manager. Include the generated
    `.htaccess`; simply uploading index.html and assets is insufficient.
 4. Merge the generated `.htaccess` routing/header rules with any cPanel-managed
@@ -56,13 +82,13 @@ the backed-up configuration and have the hosting provider check the error log.
 
 | Request | Expected behavior |
 | --- | --- |
-| Preferred hostname + any of the 13 valid routes | HTTP 200, visible content in source HTML, one matching canonical |
+| Preferred hostname + any valid public route | HTTP 200, visible content in source HTML, one matching canonical |
 | Non-www alias or HTTP | Permanent redirect to `https://www.web.kudamalana.lk`, preserving path/query |
 | Valid route ending in `/` or `.html` | Permanent redirect to the existing clean route |
 | Invalid path, including `/website/%7Bwebsite%7D/unpublish` | HTTP 404 with the existing error-page design and `noindex` |
 | Existing `/api.php` documentation | `X-Robots-Tag: noindex, nofollow`; its PHP functionality is preserved |
 | `/api.php` if no such file exists | HTTP 404 |
-| `/sitemap.xml` | Only the 13 preferred HTTPS/www public URLs |
+| `/sitemap.xml` | Only the preferred HTTPS/www public URLs, including every current product |
 
 The generated build stores non-home pages as `.html` files. The explicit rules
 serve them internally at their existing clean URLs without creating new public
@@ -77,7 +103,8 @@ or catalogue, and no canonical is assigned to an error page.
 2. Submit **`https://www.web.kudamalana.lk/sitemap.xml`**. Remove/replace the
    obsolete non-www sitemap submission when appropriate for that property.
 3. Inspect the preferred home page and representative valid routes (for
-   example `/our-story` and `/teas/brew-by-charles`). Run **Test Live URL** and
+   example `/our-story`, `/teas/brew-by-charles`, and the new
+   `/teas/brew-by-charles-fbopf-ex-sp`). Run **Test Live URL** and
    check the rendered/source content, successful HTTP response, and declared
    canonical. Request indexing only for genuine public content pages.
 4. After the live checks pass, use **Validate Fix** on affected report groups

@@ -50,7 +50,8 @@ npm run build
 - `/our-story` - Estate history, archival origin plate and timeline
 - `/estate-factory` - Factory overview and photograph gallery
 - `/teas` - Product catalogue
-- `/teas/brew-by-charles` - Brew by Charles tin
+- `/teas/brew-by-charles` - Brew by Charles PEKOE 1 tin
+- `/teas/brew-by-charles-fbopf-ex-sp` - Brew by Charles FBOPF EX SP tin
 - `/teas/charles-brew` - Charles Brew pouch
 - `/teas/eddys-taste` - Eddy's Taste
 - `/teas/kudamalana-kahata` - Kudamalana Kahata
@@ -62,12 +63,13 @@ npm run build
 
 ## Product catalogue
 
-The public catalogue contains four products:
+The public catalogue contains these products:
 
 1. Brew by Charles - PEKOE 1, cylindrical tin
-2. Charles Brew - FBOPF, red pouch
-3. Eddy's Taste - FBOPF, brown pouch
-4. Kudamalana Kahata - BOPF, silver packet
+2. Brew by Charles - FBOPF EX SP, premium Extra Special tin
+3. Charles Brew - FBOPF, red pouch
+4. Eddy's Taste - FBOPF, brown pouch
+5. Kudamalana Kahata - BOPF, silver packet
 
 Product content is centralized in `src/data/siteData.js`. Product card and
 detail imagery shares the same warm, blended presentation treatment. Source
@@ -143,7 +145,7 @@ fields together if the public factory listing changes.
 ## Publishing
 
 `npm run build` produces a cPanel-ready static website in `dist/`, including
-pre-rendered HTML for all 13 public pages, a non-indexable error page, a sitemap,
+pre-rendered HTML for all public pages, a non-indexable error page, a sitemap,
 robots.txt, and Apache/LiteSpeed rules. The browser hydrates the existing React
 pages to retain navigation, forms, and animation behavior. Node.js is needed for
 the build only, not on the production host.
@@ -163,8 +165,8 @@ npm install
 npx playwright install chromium firefox webkit
 ```
 
-Run `npm run test:e2e` to build the production site and test all three browser
-engines. Playwright starts a local production preview on port 4173, or reuses
+Run `npm run test:e2e` to build the production site, validate optimized image
+assets, and test all three browser engines. Playwright starts a local production preview on port 4173, or reuses
 one already running there outside CI. Run `npm run test:e2e:report` to view the
 HTML results. To select engines, use:
 
@@ -172,11 +174,21 @@ HTML results. To select engines, use:
 npm run test:e2e -- --project=chromium --project=webkit
 ```
 
-The suite covers all 13 routes at 12 representative widths from 320 to 2560px
+The suite covers all public routes at 12 representative widths from 320 to 2560px
 and 16 additional breakpoint widths. It also checks navigation, gallery focus
 and controls, contact validation, every enquiry type, encoded email handoff,
 touch interaction, map configuration, reduced motion, local assets, metadata,
-and reflow at the CSS viewport equivalent of 200% desktop zoom.
+and reflow at the CSS viewport equivalent of 200% desktop zoom. SEO checks cover
+unique titles/descriptions, crawlable HTML without JavaScript, matching canonical
+URLs after navigation, aliases for every public route, and sitemap/robots output.
+
+Run `npm run images:check` after a build to check all source/manifest dimensions,
+variant proportions and hashes, and matching generated assets in `dist/`.
+`npm run images:check -- qa-artifacts/image-audit.json` also saves a size report
+(create `qa-artifacts/` first). Browser image checks verify eager detail loading,
+lazy catalogue loading, optimized URLs, and suitable variants at 2× pixel density.
+Keep image `sizes` hints aligned with the effective one-/two-/three-/five-column
+breakpoints; they control downloaded resolution, not the displayed CSS size.
 
 Enquiry tests intercept the prepared mailto link so no email app is launched
 and no message is sent. Automated map tests stub Google responses for

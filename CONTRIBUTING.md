@@ -30,6 +30,7 @@ generated HTML. Changing navigation can affect every route and keyboard flow.
 | Colors, typography, spacing, responsive layout, motion | Effective rules and CSS variables in `src/styles.css` |
 | Product/contact/navigation content | `src/data/siteData.js` |
 | Responsive image rendering and generated sizes | `src/ResponsiveImage.jsx`, `src/data/imageManifest.json` |
+| Image integrity and high-density selection | `scripts/check-images.mjs`, `tests/images.spec.js` |
 | Canonicals and indexable routes | `src/data/seo.js` and the existing SEO records |
 | Static output and cPanel routing | `scripts/prerender.mjs`, `scripts/cpanel-config.mjs` |
 | Existing behavior and viewport checks | `tests/site.spec.js`, `tests/seo.spec.js`, `tests/site-helpers.js` |
@@ -81,17 +82,39 @@ do not establish correct visible scale or prevent cropping inside a frame.
 | Shared layout, navigation, or interactive component | Build; full browser suite plus manual inspection of affected flows and states |
 | New feature with behavior or external data | Build; acceptance scenarios, meaningful new regression coverage, relevant existing tests, and appropriate failure/empty/loading states |
 | New/changed public route or SEO/build pipeline | Build; SEO suite; direct response and no-JavaScript content, metadata, canonical/sitemap, missing routes, hydration, navigation, and relevant UI tests |
+| New product or separate grade | Complete Home → Teas → detail → enquiry flow; retain existing products; image checks; full browser suite; new route in test coverage and generated SEO output |
 
 The standard complete browser run is:
 
 ```sh
-npm run test:e2e -- --project=chromium --project=webkit
+npm run test:e2e
 ```
 
-The default `npm run test:e2e` also includes Firefox. Use available engines and
-report coverage accurately. A missing browser/runtime is a verification limit,
+This runs Chromium, Firefox, and WebKit. Use available engines and report
+coverage accurately. A missing browser/runtime is a verification limit,
 not a passing result. Browser setup and targeted image commands are documented
 in [README.md](README.md) and [scripts/README.md](scripts/README.md).
+
+`npm run test:e2e` builds the site, runs `npm run images:check`, then executes
+the browser suite. The image check validates every manifest source/variant,
+dimensions and proportions, content hashes, and the copies in `dist/`. Browser
+checks also verify high-density image selection at the catalogue breakpoints;
+correct CSS sizing alone does not ensure the downloaded image is sharp enough.
+
+For a product release, verify the whole visitor journey: both catalogue links,
+grade identification, direct detail requests, reload/back/forward, the enquiry
+CTA, form errors/corrections, and an intercepted prepared-email handoff. Include
+neighboring products, navigation, gallery controls/focus, touch, normal/reduced
+motion, landscape, and zoom-equivalent reflow. Confirm unique titles and
+descriptions, self-canonicals, HTML/trailing-slash redirects, crawlable initial
+HTML, genuine error responses, and complete canonical sitemap/robots output.
+
+Keep local indexability, deployed HTTP behavior, and Google's actual indexing
+status separate. Run the read-only `npm run seo:check-live` to audit an existing
+deployment, or after an authorized upload. Record failures rather than calling
+them passing because the local tests pass. Only Search Console can confirm its
+reported crawl/indexing state; follow [CPANEL_DEPLOYMENT.md](CPANEL_DEPLOYMENT.md)
+for the hosting and Search Console follow-up.
 
 For UI work, check the reported size plus representative phone, tablet, and
 desktop widths. The project checklist uses 320, 375, 516, 520, 521, 768, 820, 821,

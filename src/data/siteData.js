@@ -144,7 +144,7 @@ export const seo = {
   "/teas": {
     title: "Kudamalana Teas | Low-Grown Ruhuna Ceylon Black Tea",
     description:
-      "Explore Kudamalana's black teas, including Brew by Charles, Charles Brew, Eddy's Taste and Kudamalana Kahata."
+      "Explore Kudamalana's black teas, including Brew by Charles PEKOE 1 and FBOPF EX SP, Charles Brew, Eddy's Taste and Kudamalana Kahata."
   },
   "/sustainability": {
     title: "Sustainability | Kudamalana Tea Estate",
@@ -193,6 +193,28 @@ export const products = [
       {
         src: "/product-photos/brew-by-charles-tin-150g.png",
         alt: "Brew by Charles premium quality Pure Ceylon Tea tin"
+      }
+    ]
+  },
+  {
+    id: "KDM-CB-BLK-EXSP",
+    slug: "brew-by-charles-fbopf-ex-sp",
+    name: "Brew by Charles",
+    eyebrow: "Premium Extra Special low-grown Ceylon tea",
+    theme: "green",
+    grade: "FBOPF EX SP",
+    gradeName: "Flowery Broken Orange Pekoe Fanning Extra Special",
+    tagline: "An Extra Special Expression of Ceylon.",
+    summary:
+      "A premium, higher-grade Brew by Charles selection, featuring unblended low-grown Ceylon black tea in the FBOPF EX SP grade.",
+    details:
+      "Discover the Extra Special selection from Brew by Charles. This premium, unblended low-grown Ceylon black tea features the FBOPF EX SP grade, offering a higher-grade choice within the collection. Presented in its distinctive tin, it is a considered choice for those who appreciate Ceylon tea and the character of an Extra Special grade.",
+    facts: ["FBOPF EX SP", "Extra Special grade", "Premium black tea", "Unblended", "Low-grown Ceylon tea"],
+    aliases: [],
+    images: [
+      {
+        src: "/product-photos/brew-by-charles-fbopf-ex-sp.png",
+        alt: "Brew by Charles FBOPF EX SP Pure Ceylon Tea tin"
       }
     ]
   },

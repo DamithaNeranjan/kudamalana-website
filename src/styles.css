@@ -1731,7 +1731,7 @@ body {
 }
 
 .product-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin-top: 40px;
 }
@@ -2200,6 +2200,10 @@ body {
 @media (max-width: 1400px) {
   .header-registration {
     display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

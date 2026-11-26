@@ -6,6 +6,7 @@ const origin = "https://www.web.kudamalana.lk";
 
 test("all public pages serve distinct content and self canonicals before JavaScript", async ({ request, browser }) => {
   const titles = new Set();
+  const descriptions = new Set();
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
@@ -24,8 +25,12 @@ test("all public pages serve distinct content and self canonicals before JavaScr
       await expect(page.locator("h1")).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${route}`);
       await expect(page.locator("main")).not.toBeEmpty();
+      const description = await page.locator('meta[name="description"]').getAttribute("content");
+      expect(description.trim().length, route).toBeGreaterThan(30);
+      descriptions.add(description);
     }
     expect(titles.size).toBe(routes.length);
+    expect(descriptions.size).toBe(routes.length);
   } finally {
     await context.close();
   }
@@ -66,7 +71,8 @@ test("canonical and robots metadata follow client navigation without stale value
 });
 
 test("aliases redirect and tracking parameters canonicalize to clean URLs", async ({ request }) => {
-  for (const [alias, target] of [["/index.html", "/"], ["/our-story.html", "/our-story"], ["/our-story/", "/our-story"], ["/teas/brew-by-charles/", "/teas/brew-by-charles"]]) {
+  const aliases = [["/index.html", "/"], ...routes.filter((route) => route !== "/").flatMap((route) => [[`${route}.html`, route], [`${route}/`, route]])];
+  for (const [alias, target] of aliases) {
     const response = await request.get(`${alias}?utm_source=test`, { maxRedirects: 0 });
     expect(response.status(), alias).toBe(301);
     expect(response.headers().location, alias).toBe(`${target}?utm_source=test`);

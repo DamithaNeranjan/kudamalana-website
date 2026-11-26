@@ -89,6 +89,12 @@
     "src": "/optimized/visit-640-4deaa447cb.webp",
     "srcSet": "/optimized/visit-320-67edf853f6.webp 320w, /optimized/visit-640-4deaa447cb.webp 640w, /optimized/visit-960-46f587a8b2.webp 960w, /optimized/visit-1672-989b8f156b.webp 1672w"
   },
+  "/product-photos/brew-by-charles-fbopf-ex-sp.png": {
+    "width": 1122,
+    "height": 1402,
+    "src": "/optimized/brew-by-charles-fbopf-ex-sp-640-02544da354.webp",
+    "srcSet": "/optimized/brew-by-charles-fbopf-ex-sp-320-4fd733b7b3.webp 320w, /optimized/brew-by-charles-fbopf-ex-sp-640-02544da354.webp 640w, /optimized/brew-by-charles-fbopf-ex-sp-960-89a370af47.webp 960w, /optimized/brew-by-charles-fbopf-ex-sp-1122-7985af8af0.webp 1122w"
+  },
   "/product-photos/brew-by-charles-tin-150g.png": {
     "width": 1024,
     "height": 1536,

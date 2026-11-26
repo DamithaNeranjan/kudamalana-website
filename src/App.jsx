@@ -327,11 +327,11 @@ function Home() {
       </section>
 
       <section className="page-section muted">
-        <SectionIntro center eyebrow="Tea Collection" title="Discover four Kudamalana tea products">
+        <SectionIntro center eyebrow="Tea Collection" title="Discover the Kudamalana tea collection">
           From heritage-inspired collections to robust everyday teas, explore the character of
           Kudamalana's low-grown Ceylon black tea.
         </SectionIntro>
-        <ProductGrid limit={4} />
+        <ProductGrid />
       </section>
 
       <section className="page-section split-section image-story-section">
@@ -458,7 +458,7 @@ function Teas() {
     <StandardPage
       eyebrow="Teas"
       title="Kudamalana black teas"
-      intro="Explore four Kudamalana black-tea products, each with its own place in the estate's story."
+      intro="Explore Kudamalana black teas, each with its own place in the estate's story."
       artwork={{ variant: "teas", image: headerArt.teas, icon: <Leaf /> }}
     >
       <section className="page-section">
@@ -724,11 +724,10 @@ function StandardPage({ eyebrow, title, intro, artwork, children }) {
   );
 }
 
-function ProductGrid({ limit }) {
-  const visibleProducts = limit ? products.slice(0, limit) : products;
+function ProductGrid() {
   return (
     <div className="product-grid">
-      {visibleProducts.map((product) => (
+      {products.map((product) => (
         <Link className="product-card" to={`/teas/${product.slug}`} key={product.id}>
           <ProductVisual product={product} />
           <div>
@@ -847,7 +846,7 @@ function ProductVisual({ product, large = false }) {
     return (
       <figure className={`product-photo ${product.theme} ${large ? "large" : ""}`}>
         <div className="product-photo-stage">
-          <ResponsiveImage src={primaryImage.src} alt={primaryImage.alt} sizes={large ? "(max-width: 820px) 80vw, 430px" : "(max-width: 820px) 80vw, (max-width: 1100px) 26vw, 20vw"} loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : "auto"} />
+          <ResponsiveImage src={primaryImage.src} alt={primaryImage.alt} sizes={large ? "(max-width: 820px) 80vw, 430px" : "(max-width: 820px) 80vw, (max-width: 1180px) 36vw, (max-width: 1400px) 26vw, 20vw"} loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : "auto"} />
         </div>
         {large && product.images.length > 1 && (
           <div className="product-photo-strip" aria-label={`${product.name} product images`}>

@@ -1,6 +1,6 @@
 export const routes = [
   "/", "/our-story", "/estate-factory", "/teas",
-  "/teas/brew-by-charles", "/teas/charles-brew", "/teas/eddys-taste",
+  "/teas/brew-by-charles", "/teas/brew-by-charles-fbopf-ex-sp", "/teas/charles-brew", "/teas/eddys-taste",
   "/teas/kudamalana-kahata", "/sustainability", "/quality", "/trade", "/visit", "/contact"
 ];
 

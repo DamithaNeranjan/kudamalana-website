@@ -146,3 +146,125 @@
   Other browser engines were not run for this change.
 - Updated the README's page-treatment guidance. Verification is local; no
   production deployment was performed.
+
+## Brew by Charles FBOPF EX SP addition — 26 November 2026
+
+- Added a separate premium Brew by Charles product at
+  `/teas/brew-by-charles-fbopf-ex-sp`, with its own grade, description, tagline,
+  tags, image, metadata, canonical, and generated public page. All four existing
+  product records, including PEKOE 1 and its URL, are unchanged.
+- Copied the supplied 1122 × 1402 PNG without altering its artwork. Generated
+  four hashed WebP sizes (320, 640, 960, 1122px) and the manifest. The shared 82%
+  listing-photo rule provides appropriate optical scale; no image-sizing
+  exception or detail-frame change was needed.
+- Home and Teas now show all five products. Removed Home's fixed four-product
+  limit and count-specific copy. The shared grid uses five columns above 1400px,
+  three at 1181–1400px, and its existing two-/one-column layouts below that.
+  Colors, typography, card treatments, hover effects, and animation timing stay
+  unchanged. Both Brew by Charles variants retain visible grade badges.
+- Expanded the grade using the Sri Lanka Tea Board's
+  [Types & Grades reference](https://pureceylontea.com/tea-diversity/).
+  Premium/higher-grade positioning follows the request; low-grown/unblended
+  information follows the supplied label. No prices, brewing instructions,
+  certifications, or product-specific tasting notes were inferred.
+- `npm run images:optimize` and `npm run build` pass. The build generates 14
+  public pages plus the non-indexable error page. All generated variant files
+  exist; a hash comparison confirms the supplied source is preserved exactly.
+- **39 tests passed in installed Edge** using
+  `npx playwright test --config qa-artifacts/kahata-image-check.config.mjs`.
+  Coverage includes all 14 routes at 12 representative widths (320–2560px) and
+  16 breakpoint-adjacent widths; photo containment, equal card widths, separate
+  product links on phone/desktop, keyboard activation, existing interactions,
+  raw HTML without JavaScript, hydration, unique metadata, canonicals, sitemap,
+  aliases, and genuine error responses.
+- Captured six baseline views of Home, Teas, and PEKOE 1 at 375/1440px, plus 64
+  post-change views of those surfaces and the new detail page at 16 widths.
+  No horizontal overflow, clipped text, or broken images were detected.
+  Visually inspected the new tin against neighboring products and the complete
+  mobile detail photo, grade wrapping, tags, and enquiry link. Evidence is in
+  `qa-artifacts/new-product-before/` and `qa-artifacts/new-product-after/`.
+- Fifteen additional normal-motion scenarios cover Home, Teas, and the new
+  product at 375×667, 568×320, 844×390, 720×450 (200% desktop-zoom-equivalent
+  reflow), and 1440×900. Focus visibility, hover feedback, reveals, and the
+  enquiry link passed. Clean screenshots and `states.json` accompany the
+  viewport report; reduced motion is covered by the main suite/captures.
+- Verification is local browser emulation in Edge; other engines and physical
+  devices were not tested for this addition. No commit, push, or deployment
+  was performed. cPanel configuration is generated and checked structurally;
+  actual hosting responses and Search Console indexing require post-deployment
+  verification. Updated the README and image checklist for separate-grade
+  additions and removed stale route counts from deployment guidance.
+
+## Complete product-release audit — 26 November 2026
+
+This follow-up extends the earlier Edge-only check to Chromium, Firefox, and
+WebKit, and distinguishes local build readiness from the live deployment.
+
+- Installed the project's current Playwright browser runtimes. Firefox now
+  starts and completes the flows on this host; its historical startup limit
+  does not apply to this run.
+- `npm run test:e2e` successfully built all 14 public pages, ran the new image
+  audit, and executed **123 browser scenarios** (41 per engine). The first run
+  passed 122 and exposed one Firefox keyboard-test assumption: the scrollable
+  navigation container receives focus before Home. A focused reproduction
+  confirmed that Tab then reaches Home normally. Updated the test to accept
+  that intermediate stop, wait for the open menu, and retain real keyboard
+  activation. No application focus/scroll behavior was changed.
+- Reran the affected keyboard/zoom scenario in all three engines:
+  `npx playwright test tests/site.spec.js --grep 'keyboard focus and 200' --output=qa-artifacts/release-audit/keyboard-rerun --reporter=line`.
+  **All three passed.** All 123 unique scenarios are therefore verified across
+  the full run and focused rerun; the initial full-run failure is retained in
+  `playwright-report/` and `test-results/` rather than described as a clean run.
+- Functional coverage includes catalogue → both Brew by Charles variants →
+  detail → enquiry, every internal link, direct reloads/history, desktop/mobile
+  navigation, active states, gallery controls/wrapping/arrows/Escape/focus,
+  contact validation/correction, minimum message length, every enquiry type,
+  punctuation/Unicode/line breaks, and intercepted email preparation. No test
+  messages were sent. Touch, focus, normal/reduced motion, landscape navigation,
+  and 200%-zoom-equivalent reflow are covered.
+- All 14 routes were checked at 28 responsive/breakpoint widths (320–2560px)
+  per engine, plus card-width and mobile detail-photo regressions. Captured
+  **56 complete page views** at 375/1440px across Chromium and WebKit. Reviewed
+  all-page overview sheets and product presentation; no overflow, clipped
+  text, broken images, or layout/style defects were found. Evidence:
+  `qa-artifacts/release-audit/visual-report.json` and per-engine screenshots.
+- Added `scripts/check-images.mjs`, `npm run images:check`, and browser image
+  regressions. All **22 sources / 85 hashed WebP variants** pass source/manifest
+  dimensions, aspect-ratio, WebP, filename-hash, and byte-identical `dist/` copy
+  checks. Aggregate 640px previews total 1,503,744 bytes against 17,994,873 bytes
+  of public masters (92% reduction; this comparison uses public masters, not
+  the optimizer's larger original PNG inputs). Size report:
+  `qa-artifacts/image-audit.json`.
+- A new 2×-density check caught Charles Brew selecting a 640px image at the
+  1180px two-column breakpoint. Corrected only the listing `sizes` hints to
+  match the 1180/1400px grid breakpoints. The final high-density checks pass in
+  all three engines at 375, 820, 1100, 1180, 1280, 1440, and 2560px on Home/Teas.
+  CSS display dimensions, artwork, filters, and optical sizing are unchanged.
+  Detail imagery loads eagerly with high priority and intrinsic dimensions;
+  catalogue images remain lazy/async and use optimized URLs.
+- Local SEO checks pass: unique titles and descriptions, one H1, pre-rendered
+  content without JavaScript, hydration, matching canonical/robots after
+  navigation, HTML/trailing-slash aliases for every public route, clean query
+  canonicals, all 14 preferred sitemap URLs, and genuine non-indexable errors.
+  cPanel rules are checked structurally; local preview emulates their policy.
+- The actual map search and embed endpoints both returned HTTP 200 in a
+  separate read-only smoke check (`qa-artifacts/map-smoke-check.json`). Automated
+  browser/map screenshots use a stub for repeatability. These HTTP responses
+  confirm availability, not the accuracy of Google's map marker or every
+  third-party interaction.
+- **Live deployment does not pass:** `npm run seo:check-live` reports 22 failures.
+  The live origin still serves the 746-byte empty app shell without a canonical
+  on Home/new product; missing/template URLs return 200; HTTP/non-www do not
+  permanently redirect; api.php lacks noindex; sitemap/robots use the old
+  non-www origin and omit the new product; `/contact` redirects to `/contact/`.
+  Snapshot: `qa-artifacts/live-indexing-audit.json`. The current build and its
+  generated rules need uploading/merging in cPanel, followed by a fresh live
+  check and Search Console inspection. No deployment was performed.
+- Updated README, CONTRIBUTING, the image checklist, and cPanel deployment
+  instructions with the complete release flow and reusable image/indexing
+  checks. `git diff --check` passes. Changes remain local/uncommitted.
+- Browser tests emulate devices; physical-device compatibility, actual email
+  delivery, real browser zoom, and Google's crawl/indexing decisions are not
+  established. No Search Console account was accessed. These results are
+  functional/responsive/SEO/asset checks, not a performance-score or full
+  accessibility certification.

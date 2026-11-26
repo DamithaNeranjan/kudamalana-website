@@ -88,6 +88,36 @@ test("product detail photos stay inside their frames on small screens", async ({
   }
 });
 
+test("both Brew by Charles grades remain separate and reachable from both catalogues", async ({ page }) => {
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/teas"]) {
+      await visit(page, route);
+      await revealPage(page);
+      await expect(page.locator(".product-card")).toHaveCount(5);
+      const pekoe = page.locator('.product-card[href="/teas/brew-by-charles"]');
+      const extraSpecial = page.locator('.product-card[href="/teas/brew-by-charles-fbopf-ex-sp"]');
+      await expect(pekoe.locator(".product-card-grade")).toHaveText("Grade PEKOE 1");
+      await expect(extraSpecial.locator(".product-card-grade")).toHaveText("Grade FBOPF EX SP");
+      await extraSpecial.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/\/teas\/brew-by-charles-fbopf-ex-sp$/);
+      await expect(page.locator("h1")).toHaveText("Brew by Charles");
+      await expect(page.locator(".product-grade")).toContainText("FBOPF EX SP");
+      await expect(page.locator(".tag-list")).toContainText("Extra Special grade");
+      await expect(page.locator(".tag-list")).toContainText("Unblended");
+      await expect(page.locator(".product-photo.large img")).toHaveAttribute("alt", "Brew by Charles FBOPF EX SP Pure Ceylon Tea tin");
+      await expect(page).toHaveTitle("Brew by Charles FBOPF EX SP | Kudamalana Ceylon Tea");
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.web.kudamalana.lk/teas/brew-by-charles-fbopf-ex-sp");
+      await page.goBack({ waitUntil: "networkidle" });
+      await pekoe.click();
+      await expect(page).toHaveURL(/\/teas\/brew-by-charles$/);
+      await expect(page.locator(".product-grade strong")).toHaveText("PEKOE 1 (Pekoe 1)");
+      await expect(page.locator(".product-photo.large img")).toHaveAttribute("alt", "Brew by Charles premium quality Pure Ceylon Tea tin");
+    }
+  }
+});
+
 test("contact values and link destinations agree everywhere", async ({ page }) => {
   await visit(page, "/contact");
   for (const scope of [page.locator(".contact-card"), page.locator("footer")]) {
@@ -312,11 +342,18 @@ test("keyboard focus and 200 percent desktop zoom equivalent reflow", async ({ p
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeFocused();
   await page.keyboard.press("Enter");
-  const home = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Home", exact: true });
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(menu).toBeVisible();
+  const home = menu.getByRole("link", { name: "Home", exact: true });
   // WebKit on Windows skips links in its default Tab cycle. Check keyboard
   // activation explicitly without changing the site's normal link semantics.
   if (browserName === "webkit") await home.focus();
-  else await page.keyboard.press("Tab");
+  else {
+    await page.keyboard.press("Tab");
+    // Firefox includes the scrollable menu itself before its links. Retain
+    // that real keyboard stop instead of assuming Home must be first.
+    if (await menu.evaluate((node) => node === document.activeElement)) await page.keyboard.press("Tab");
+  }
   await expect(home).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/");
